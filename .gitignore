@@ -1,0 +1,12 @@
+# Vercel
+.vercel/
+
+# OS & Editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+
+# Environment & Dependencies
+.env
+.env.*
+node_modules/

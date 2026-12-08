@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SLOW NETWORK... LOADING 404 — Anti-Gravity Runner</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+    <style>
+        :root {
+            --bg-page: #F6F7FB;
+            --bg-card: #FFFFFF;
+            --ink: #0F1117;
+            --muted: #64748B;
+            --border: rgba(15, 17, 23, 0.12);
+            --accent: #6366F1;
+            --cyan: #06B6D4;
+        }
+
+        body.dark {
+            --bg-page: #0B0D13;
+            --bg-card: #0F1117;
+            --ink: #E2E8F0;
+            --muted: #94A3B8;
+            --border: rgba(255, 255, 255, 0.14);
+            --accent: #BEF264;
+            --cyan: #22D3EE;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: var(--bg-page);
+            color: var(--ink);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            transition: background 0.25s ease, color 0.25s ease;
+            user-select: none;
+        }
+
+        .arcade-shell {
+            width: 100%;
+            max-width: 960px;
+        }
+
+        .screen-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 24px 60px -18px rgba(15, 17, 23, 0.18);
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+            cursor: pointer;
+        }
+
+        .controls-bar {
+            margin-top: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .controls-left,
+        .controls-right {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .kbd {
+            display: inline-block;
+            padding: 2px 7px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            background: var(--bg-card);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 11px;
+        }
+
+        button.pill {
+            appearance: none;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--ink);
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: transform 0.12s ease, border-color 0.15s ease;
+        }
+
+        button.pill:hover {
+            border-color: var(--accent);
+        }
+
+        button.pill:active {
+            transform: scale(0.96);
+        }
+
+        button.pill.active {
+            background: var(--ink);
+            color: var(--bg-page);
+            border-color: var(--ink);
+        }
+
+        a.back-link {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        a.back-link:hover {
+            color: var(--ink);
+        }
+    </style>
+</head>
+
+<body>
+    <main class="arcade-shell">
+        <div class="screen-frame">
+            <canvas id="game" width="480" height="270" aria-label="Anti-Gravity Pixel Runner"></canvas>
+        </div>
+
+        <div class="controls-bar">
+            <div class="controls-left">
+                <span><span class="kbd">SPACE</span> / <span class="kbd">↑</span> / <span class="kbd">TAP</span> Float Jump</span>
+                <span><span class="kbd">↓</span> Fast Drop</span>
+                <a class="back-link" href="./personal_portfolio.html" target="_top">← Portfolio</a>
+            </div>
+            <div class="controls-right">
+                <button id="btn-auto" class="pill active" type="button" title="Auto-dodge while loading; press Space anytime to take over">Auto-Pilot: ON</button>
+                <button id="btn-sound" class="pill" type="button">SFX: OFF</button>
+                <button id="btn-theme" class="pill" type="button">Theme: Light</button>
+                <button id="btn-save" class="pill" type="button">Save PNG</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const canvas = document.getElementById("game");
+        const ctx = canvas.getContext("2d");
+        const W = canvas.width;   // 480 (16:9 virtual pixel canvas)
+        const H = canvas.height;  // 270
+        const GROUND_Y = 224;
+
+        // =========================================================
+        // 8-BIT PIXEL ART SPRITE MATRICES
+        // Legend:
+        //  . = transparent
+        //  K = primary ink (suit, sunglasses, rocks, outline)
+        //  W = white (shirt, snow peak, glint)
+        //  R = red (flying tie)
+        //  C = cyan (anti-gravity energy / glasses highlight / signal)
+        //  M = muted slate (shading / mountain midtone)
+        // =========================================================
+        const RUNNER_FRAME_1 = [
+            "....KKKKKK......",
+            "...KKKKKKKK.....",
+            "...KKWWWWKK.....",
+            "...KKKKCKKK.....",
+            "....KWWWWK......",
+            ".....KWWK.......",
+            "...KKKKKKKK.....",
+            "..KKKKKKKKKK..R.",
+            "..KKKWWWWKKKRRR.",
+            ".KK.KKWWKKKKRR..",
+            ".K..KKKKKKK.....",
+            "....KKKKKK......",
+            "....KK..KK......",
+            "...KK....KK.....",
+            "..KK......KK....",
+            "..KKK.....KKK..."
+        ];
+
+        const RUNNER_FRAME_2 = [
+            "....KKKKKK......",
+            "...KKKKKKKK.....",
+            "...KKWWWWKK.....",
+            "...KKKKCKKK.....",
+            "....KWWWWK......",
+            ".....KWWK.......",
+            "...KKKKKKKK.....",
+            "..KKKKKKKKKK.RR.",
+            "..KKKWWWWKKKRR..",
+            "..KKKKKKKKKK....",
+            "...KKKKKKKK.....",
+            "....KKKKKK......",
+            ".....KKKK.......",
+            "....KK.KK.......",
+            "....KK..KK......",
+            "....KKK..KKK...."
+        ];
+
+        const RUNNER_JUMP = [
+            "....KKKKKK......",
+            "...KKKKKKKK.....",
+            "...KKWWWWKK.....",
+            "...KKKKCKKK.....",
+            "....KWWWWK...R..",
+            ".....KWWK...RR..",
+            "..KKKKKKKKKRR...",
+            ".KKKKKKKKKKK....",
+            ".K.KKWWWWKK.....",
+            "...KKKKKKK......",
+            "....KKKKKK......",
+            "...KK....KK.....",
+            "..KK......KK....",
+            "..KKK......KKK..",
+            "................",
+            "................"
+        ];
+
+        const RUNNER_DUCK = [
+            "................",
+            "................",
+            "......KKKKKK....",
+            ".....KKKKKKKK...",
+            ".....KKWWWWKK...",
+            ".....KKKKCKKK...",
+            "..KKKKKKKKKK.RR.",
+            ".KKKKKKKKKKKKR..",
+            ".KK..KKWWKK.....",
+            ".....KKKKKK.....",
+            "....KK....KK....",
+            "...KKK....KKK...",
+            "................",
+            "................",
+            "................",
+            "................"
+        ];
+
+        const BIRD_FRAME_1 = [
+            "....KK..........",
+            "...KKKK.........",
+            "..KKKKKK........",
+            "....KKKKKK......",
+            "KKKKWKKKKKKK....",
+            "..KKKKKKKKKKK...",
+            "....KKKKKKKK....",
+            "......KK........"
+        ];
+
+        const BIRD_FRAME_2 = [
+            "................",
+            "......KK........",
+            "KKKKWKKKKKK.....",
+            "..KKKKKKKKKKK...",
+            "....KKKKKKKK....",
+            "...KKKK.........",
+            "..KK............",
+            "................"
+        ];
+
+        const ROCK_SMALL = [
+            "...KKKK...",
+            "..KMMMMK..",
+            ".KMMWWMMK.",
+            "KMMKKKKMMK",
+            "KMMMMMMMMK",
+            ".KMMMMMMK.",
+            "..KKKKKK.."
+        ];
+
+        const ROCK_BOULDER = [
+            "....KKKKKK....",
+            "..KKMMMMMMKK..",
+            ".KMMWWWWMMMMK.",
+            "KMMMWWMMMMMMMK",
+            "KMMMMKKKKMMMMK",
+            "KMMMMMMMMMMMMK",
+            ".KMMMMKKMMMMK.",
+            "..KKMMMMMMKK..",
+            "....KKKKKK...."
+        ];
+
+        const SATELLITE_SPRITE = [
+            ".....KKKK.....",
+            "...KKCCCCKK...",
+            "..KCCWWWWCCK..",
+            "..KCWWKKWWCK..",
+            "...KK....KK...",
+            ".....KKKK.....",
+            "..KKKKKKKKKK..",
+            "..KMMK..KMMK..",
+            "..KMMK..KMMK..",
+            "..KKKK..KKKK.."
+        ];
+
+        const UP_ARROW_SPRITE = [
+            "..C..",
+            ".CCC.",
+            "CC.CC",
+            "..C..",
+            "..C.."
+        ];
+
+        // Crisp 3x5 / 5x5 pixel bitmap font for retro HUD ("SLOW NETWORK... LOADING 404", "HI 9999")
+        const PIXEL_FONT = {
+            "A": ["010", "101", "111", "101", "101"],
+            "B": ["110", "101", "110", "101", "110"],
+            "C": ["011", "100", "100", "100", "011"],
+            "D": ["110", "101", "101", "101", "110"],
+            "E": ["111", "100", "110", "100", "111"],
+            "F": ["111", "100", "110", "100", "100"],
+            "G": ["011", "100", "101", "101", "011"],
+            "H": ["101", "101", "111", "101", "101"],
+            "I": ["111", "010", "010", "010", "111"],
+            "K": ["101", "101", "110", "101", "101"],
+            "L": ["100", "100", "100", "100", "111"],
+            "M": ["10001", "11011", "10101", "10001", "10001"],
+            "N": ["1001", "1101", "1011", "1001", "1001"],
+            "O": ["010", "101", "101", "101", "010"],
+            "P": ["110", "101", "110", "100", "100"],
+            "R": ["110", "101", "110", "101", "101"],
+            "S": ["011", "100", "010", "001", "110"],
+            "T": ["111", "010", "010", "010", "010"],
+            "U": ["101", "101", "101", "101", "111"],
+            "V": ["101", "101", "101", "101", "010"],
+            "W": ["10001", "10001", "10101", "10101", "01010"],
+            "Y": ["101", "101", "010", "010", "010"],
+            "0": ["111", "101", "101", "101", "111"],
+            "1": ["010", "110", "010", "010", "111"],
+            "2": ["110", "001", "010", "100", "111"],
+            "3": ["110", "001", "010", "001", "110"],
+            "4": ["101", "101", "111", "001", "001"],
+            "5": ["111", "100", "110", "001", "110"],
+            "6": ["011", "100", "111", "101", "111"],
+            "7": ["111", "001", "010", "010", "010"],
+            "8": ["111", "101", "111", "101", "111"],
+            "9": ["111", "101", "111", "001", "110"],
+            ".": ["0", "0", "0", "0", "1"],
+            ":": ["0", "1", "0", "1", "0"],
+            "-": ["000", "000", "111", "000", "000"],
+            "!": ["1", "1", "1", "0", "1"],
+            " ": ["00", "00", "00", "00", "00"]
+        };
+
+        // =========================================================
+        // STATE & THEME
+        // =========================================================
+        let darkMode = false;
+        let autoPilot = true;
+        let soundEnabled = false;
+        let audioCtx = null;
+
+        let gameOver = false;
+        let tick = 0;
+        let speed = 2.55;
+        let score = 0;
+        let hiScore = 9999;
+
+        const player = {
+            x: 112,
+            baseY: GROUND_Y - 38, // floats slightly above the terrain in zero-G!
+            y: GROUND_Y - 38,
+            vy: 0,
+            ducking: false,
+            grounded: true
+        };
+
+        const obstacles = [];
+        const debris = [];
+        const upArrows = [];
+        const groundDots = [];
+        const clouds = [];
+
+        // Initialize background elements
+        for (let i = 0; i < 42; i++) {
+            groundDots.push({
+                x: Math.random() * W,
+                y: GROUND_Y + 3 + Math.floor(Math.random() * 14),
+                w: Math.random() > 0.7 ? 4 : 2
+            });
+        }
+
+        for (let i = 0; i < 5; i++) {
+            clouds.push({
+                x: 40 + i * 95,
+                y: 44 + (i % 3) * 20,
+                w: 28 + (i % 2) * 14
+            });
+        }
+
+        for (let i = 0; i < 18; i++) {
+            debris.push({
+                x: Math.random() * W,
+                y: GROUND_Y - 8 - Math.random() * 90,
+                size: Math.random() > 0.65 ? 3 : 2,
+                vy: -(0.12 + Math.random() * 0.25),
+                vx: -(0.3 + Math.random() * 0.7)
+            });
+        }
+
+        for (let i = 0; i < 7; i++) {
+            upArrows.push({
+                x: 40 + i * 65 + Math.random() * 25,
+                y: GROUND_Y - 6 - Math.random() * 55,
+                vy: -(0.18 + Math.random() * 0.18)
+            });
+        }
+
+        // Pre-seed two visible obstacles so the frame looks alive on load
+        obstacles.push({ type: "boulder", x: 315, y: GROUND_Y - 26, w: 28, h: 18, bobOffset: 0 });
+        obstacles.push({ type: "bird", x: 430, y: GROUND_Y - 68, w: 28, h: 16, bobOffset: 1.5 });
+
+        function getPalette() {
+            if (darkMode) {
+                return {
+                    bg: "#0F1117",
+                    K: "#E2E8F0",
+                    W: "#FFFFFF",
+                    R: "#EF4444",
+                    C: "#22D3EE",
+                    M: "#64748B",
+                    everest: "#1E293B",
+                    everestRidge: "#334155",
+                    snow: "#E2E8F0",
+                    hud: "#E2E8F0",
+                    hudMuted: "#94A3B8"
+                };
+            }
+            return {
+                bg: "#F6F7FB",
+                K: "#0F1117",
+                W: "#FFFFFF",
+                R: "#EF4444",
+                C: "#06B6D4",
+                M: "#64748B",
+                everest: "#DCE3EE",
+                everestRidge: "#CBD5E1",
+                snow: "#FFFFFF",
+                hud: "#0F1117",
+                hudMuted: "#64748B"
+            };
+        }
+
+        function drawSprite(matrix, x, y, scale, palette) {
+            const sx = Math.round(x);
+            const sy = Math.round(y);
+            for (let row = 0; row < matrix.length; row++) {
+                const line = matrix[row];
+                for (let col = 0; col < line.length; col++) {
+                    const ch = line[col];
+                    if (ch === ".") continue;
+                    ctx.fillStyle = palette[ch] || palette.K;
+                    ctx.fillRect(sx + col * scale, sy + row * scale, scale, scale);
+                }
+            }
+        }
+
+        function drawPixelText(text, x, y, scale, color) {
+            ctx.fillStyle = color;
+            const upper = text.toUpperCase();
+            let cursorX = Math.round(x);
+            const startY = Math.round(y);
+            for (let i = 0; i < upper.length; i++) {
+                const glyph = PIXEL_FONT[upper[i]] || PIXEL_FONT[" "];
+                const gw = glyph[0].length;
+                for (let r = 0; r < glyph.length; r++) {
+                    for (let c = 0; c < gw; c++) {
+                        if (glyph[r][c] === "1") {
+                            ctx.fillRect(cursorX + c * scale, startY + r * scale, scale, scale);
+                        }
+                    }
+                }
+                cursorX += (gw + 1) * scale;
+            }
+        }
+
+        // =========================================================
+        // BACKGROUND: PIXEL MOUNT EVEREST & CLOUDS
+        // =========================================================
+        function drawMountEverest(palette) {
+            const cx = 246;
+            const base = GROUND_Y;
+            const px = 4;
+
+            // Flanking Himalayan peaks
+            ctx.fillStyle = palette.everestRidge;
+            for (let row = 0; row < 18; row++) {
+                const y = base - (row + 1) * px;
+                const hwLeft = Math.max(2, (18 - row) * 5);
+                ctx.fillRect(cx - 146 - hwLeft, y, hwLeft * 2, px);
+                const hwRight = Math.max(2, (16 - row) * 5);
+                if (row < 16) ctx.fillRect(cx + 138 - hwRight, y, hwRight * 2, px);
+            }
+
+            // Main Mount Everest pyramid silhouette (fine 4px stepped slope)
+            const totalRows = 40; // 160px tall
+            for (let row = 0; row < totalRows; row++) {
+                const y = base - (row + 1) * px;
+                const halfW = Math.max(4, Math.round((totalRows - row) * 4.3));
+                ctx.fillStyle = palette.everest;
+                ctx.fillRect(cx - halfW, y, halfW * 2, px);
+
+                // Subtle shadowed right face ridge
+                ctx.fillStyle = palette.everestRidge;
+                ctx.fillRect(cx + Math.round(halfW * 0.25), y, Math.round(halfW * 0.75), px);
+
+                // Snow-capped summit (top 14 rows with jagged snow line)
+                const snowThreshold = 26 + ((row % 3 === 0) ? 1 : 0);
+                if (row >= snowThreshold) {
+                    ctx.fillStyle = palette.snow;
+                    ctx.fillRect(cx - halfW, y, halfW * 2, px);
+                }
+            }
+
+            // Jagged snow tongue accents below snowline
+            ctx.fillStyle = palette.snow;
+            ctx.fillRect(cx - 32, base - 26 * px, 8, 8);
+            ctx.fillRect(cx - 8, base - 26 * px, 12, 12);
+            ctx.fillRect(cx + 22, base - 25 * px, 8, 8);
+
+            // Pixel clouds
+            ctx.fillStyle = palette.everestRidge;
+            clouds.forEach(cl => {
+                const cx0 = Math.round(cl.x);
+                const cy0 = Math.round(cl.y);
+                ctx.fillRect(cx0, cy0, cl.w, 4);
+                ctx.fillRect(cx0 + 6, cy0 - 4, cl.w - 12, 4);
+            });
+        }
+
+        // =========================================================
+        // OBSTACLE SPAWNER & PHYSICS
+        // =========================================================
+        let spawnTimer = 55;
+
+        function spawnObstacle() {
+            const roll = Math.random();
+            if (roll < 0.32) {
+                obstacles.push({
+                    type: "rock",
+                    x: W + 20,
+                    y: GROUND_Y - 22,
+                    w: 20,
+                    h: 14,
+                    bobOffset: Math.random() * 6
+                });
+            } else if (roll < 0.62) {
+                obstacles.push({
+                    type: "boulder",
+                    x: W + 20,
+                    y: GROUND_Y - 30,
+                    w: 28,
+                    h: 18,
+                    bobOffset: Math.random() * 6
+                });
+            } else if (roll < 0.84) {
+                const high = Math.random() > 0.45;
+                obstacles.push({
+                    type: "bird",
+                    x: W + 20,
+                    y: high ? GROUND_Y - 68 : GROUND_Y - 40,
+                    w: 28,
+                    h: 16,
+                    bobOffset: Math.random() * 6
+                });
+            } else {
+                obstacles.push({
+                    type: "satellite",
+                    x: W + 20,
+                    y: GROUND_Y - 58,
+                    w: 28,
+                    h: 20,
+                    bobOffset: Math.random() * 6
+                });
+            }
+        }
+
+        function jump() {
+            if (gameOver) {
+                resetGame();
+                return;
+            }
+            if (player.grounded) {
+                player.vy = -5.7; // floaty anti-gravity arc
+                player.grounded = false;
+                player.ducking = false;
+                playTone(540, 0.07);
+            }
+        }
+
+        function resetGame() {
+            gameOver = false;
+            score = 0;
+            speed = 2.55;
+            obstacles.length = 0;
+            player.y = player.baseY;
+            player.vy = 0;
+            player.grounded = true;
+            player.ducking = false;
+            spawnTimer = 35;
+        }
+
+        function playTone(freq, duration) {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = "square";
+                osc.frequency.value = freq;
+                gain.gain.value = 0.04;
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (_) { }
+        }
+
+        function update() {
+            if (gameOver) return;
+            tick++;
+
+            // Gentle speed ramp
+            speed = Math.min(4.8, 2.55 + score * 0.0007);
+            score += 0.15;
+
+            // Scroll clouds & ground pebbles
+            clouds.forEach(cl => {
+                cl.x -= speed * 0.12;
+                if (cl.x + cl.w < 0) cl.x = W + 20;
+            });
+
+            groundDots.forEach(d => {
+                d.x -= speed;
+                if (d.x + d.w < 0) {
+                    d.x = W + Math.random() * 20;
+                    d.y = GROUND_Y + 3 + Math.floor(Math.random() * 14);
+                }
+            });
+
+            // Floating debris & rising up-arrows
+            debris.forEach(p => {
+                p.x += p.vx - speed * 0.35;
+                p.y += p.vy;
+                if (p.y < 36 || p.x < -10) {
+                    p.x = Math.random() * W;
+                    p.y = GROUND_Y - 4 - Math.random() * 18;
+                }
+            });
+
+            upArrows.forEach(a => {
+                a.x -= speed * 0.45;
+                a.y += a.vy;
+                if (a.y < 42 || a.x < -10) {
+                    a.x = W + Math.random() * 40;
+                    a.y = GROUND_Y - 8 - Math.random() * 24;
+                }
+            });
+
+            // Auto-pilot dodger so it runs seamlessly as an animated loading screen
+            if (autoPilot && player.grounded) {
+                const upcoming = obstacles.find(o => o.x > player.x + 14 && o.x < player.x + 76);
+                if (upcoming) {
+                    if (upcoming.y > GROUND_Y - 54) {
+                        jump();
+                    } else {
+                        player.ducking = true;
+                    }
+                } else {
+                    player.ducking = false;
+                }
+            }
+
+            // Anti-gravity vertical physics (low gravity = floatier arc!)
+            const gravity = player.ducking ? 0.45 : 0.23;
+            player.vy += gravity;
+            player.y += player.vy;
+
+            if (player.y >= player.baseY) {
+                player.y = player.baseY;
+                player.vy = 0;
+                player.grounded = true;
+            }
+
+            // Spawn & move obstacles
+            spawnTimer--;
+            if (spawnTimer <= 0) {
+                spawnObstacle();
+                spawnTimer = Math.floor(62 + Math.random() * 48);
+            }
+
+            for (let i = obstacles.length - 1; i >= 0; i--) {
+                const o = obstacles[i];
+                o.x -= speed * (o.type === "bird" ? 1.15 : 1);
+                if (o.x + o.w < -20) {
+                    obstacles.splice(i, 1);
+                    continue;
+                }
+
+                // Forgiving pixel hitbox
+                const pBox = {
+                    x: player.x + 7,
+                    y: player.y + (player.ducking ? 12 : 5),
+                    w: 18,
+                    h: player.ducking ? 16 : 24
+                };
+                const oY = o.y + Math.sin(tick * 0.08 + o.bobOffset) * 2.5;
+                if (
+                    pBox.x < o.x + o.w - 3 &&
+                    pBox.x + pBox.w > o.x + 3 &&
+                    pBox.y < oY + o.h - 2 &&
+                    pBox.y + pBox.h > oY + 2
+                ) {
+                    if (!autoPilot) {
+                        gameOver = true;
+                        hiScore = Math.max(hiScore, Math.floor(score));
+                        playTone(170, 0.16);
+                    }
+                }
+            }
+        }
+
+        function draw() {
+            const palette = getPalette();
+
+            // Background
+            ctx.fillStyle = palette.bg;
+            ctx.fillRect(0, 0, W, H);
+
+            // Pixel Mount Everest & clouds
+            drawMountEverest(palette);
+
+            // Rising anti-gravity up-arrows & floating pixel debris
+            upArrows.forEach(a => {
+                drawSprite(UP_ARROW_SPRITE, a.x, a.y, 1, palette);
+            });
+
+            debris.forEach(p => {
+                ctx.fillStyle = Math.random() > 0.25 ? palette.M : palette.C;
+                ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
+            });
+
+            // Horizon terrain line with gaps
+            ctx.fillStyle = palette.K;
+            ctx.fillRect(0, GROUND_Y, W, 2);
+            ctx.fillStyle = palette.M;
+            groundDots.forEach(d => {
+                ctx.fillRect(Math.round(d.x), Math.round(d.y), d.w, 2);
+            });
+
+            // Floating obstacles
+            obstacles.forEach(o => {
+                const oy = o.y + Math.sin(tick * 0.08 + o.bobOffset) * 2.5;
+                if (o.type === "rock") {
+                    drawSprite(ROCK_SMALL, o.x, oy, 2, palette);
+                    drawSprite(UP_ARROW_SPRITE, o.x + 8, oy + 16, 1, palette);
+                } else if (o.type === "boulder") {
+                    drawSprite(ROCK_BOULDER, o.x, oy, 2, palette);
+                    drawSprite(UP_ARROW_SPRITE, o.x + 12, oy + 20, 1, palette);
+                } else if (o.type === "bird") {
+                    const birdFrame = Math.floor(tick / 10) % 2 === 0 ? BIRD_FRAME_1 : BIRD_FRAME_2;
+                    drawSprite(birdFrame, o.x, oy, 2, palette);
+                } else if (o.type === "satellite") {
+                    drawSprite(SATELLITE_SPRITE, o.x, oy, 2, palette);
+                    // Retro pulsing signal arcs
+                    if (Math.floor(tick / 12) % 2 === 0) {
+                        ctx.fillStyle = palette.C;
+                        ctx.fillRect(Math.round(o.x - 5), Math.round(oy + 2), 2, 6);
+                        ctx.fillRect(Math.round(o.x - 9), Math.round(oy), 2, 10);
+                    }
+                }
+            });
+
+            // Runner (floating mid-air in anti-gravity!)
+            const hoverBob = player.grounded ? Math.sin(tick * 0.14) * 2.5 : 0;
+            const runnerY = player.y + hoverBob;
+
+            // Subtle zero-G shimmer / up-arrows under runner's feet
+            if (Math.floor(tick / 8) % 2 === 0) {
+                drawSprite(UP_ARROW_SPRITE, player.x + 6, GROUND_Y - 10, 1, palette);
+                drawSprite(UP_ARROW_SPRITE, player.x + 20, GROUND_Y - 14, 1, palette);
+            } else {
+                drawSprite(UP_ARROW_SPRITE, player.x + 13, GROUND_Y - 12, 1, palette);
+            }
+
+            let sprite = RUNNER_JUMP;
+            if (player.ducking && player.grounded) {
+                sprite = RUNNER_DUCK;
+            } else if (player.grounded) {
+                sprite = Math.floor(tick / 7) % 2 === 0 ? RUNNER_FRAME_1 : RUNNER_FRAME_2;
+            }
+            drawSprite(sprite, player.x, runnerY, 2, palette);
+
+            // =========================================================
+            // TOP RETRO HUD ("SLOW NETWORK... LOADING 404" & "HI 9999")
+            // =========================================================
+            const dotCount = Math.floor(tick / 20) % 4;
+            const dots = ".".repeat(dotCount);
+            drawPixelText(`SLOW NETWORK${dots} LOADING 404`, 16, 14, 2, palette.hud);
+
+            const scoreStr = String(Math.floor(score)).padStart(5, "0");
+            const hiStr = String(hiScore).padStart(4, "0");
+            drawPixelText(`HI ${hiStr}`, W - 156, 14, 2, palette.hudMuted);
+            drawPixelText(scoreStr, W - 56, 14, 2, palette.hud);
+
+            // Subtle bottom status / Game Over prompt
+            if (gameOver) {
+                ctx.fillStyle = palette.bg;
+                ctx.fillRect(W / 2 - 110, H / 2 - 22, 220, 44);
+                ctx.strokeStyle = palette.K;
+                ctx.lineWidth = 2;
+                ctx.strokeRect(W / 2 - 110, H / 2 - 22, 220, 44);
+                drawPixelText("SIGNAL LOST - PRESS SPACE", W / 2 - 98, H / 2 - 6, 2, palette.hud);
+            }
+        }
+
+        function loop() {
+            update();
+            draw();
+            requestAnimationFrame(loop);
+        }
+
+        // =========================================================
+        // INPUT & UI BUTTONS
+        // =========================================================
+        const btnAuto = document.getElementById("btn-auto");
+        const btnSound = document.getElementById("btn-sound");
+        const btnTheme = document.getElementById("btn-theme");
+        const btnSave = document.getElementById("btn-save");
+
+        function setAutoPilot(enabled) {
+            autoPilot = enabled;
+            btnAuto.textContent = `Auto-Pilot: ${autoPilot ? "ON" : "OFF"}`;
+            btnAuto.classList.toggle("active", autoPilot);
+        }
+
+        window.addEventListener("keydown", (e) => {
+            if (e.code === "Space" || e.code === "ArrowUp" || e.code === "KeyW") {
+                e.preventDefault();
+                if (autoPilot) setAutoPilot(false);
+                jump();
+            } else if (e.code === "ArrowDown" || e.code === "KeyS") {
+                e.preventDefault();
+                if (autoPilot) setAutoPilot(false);
+                player.ducking = true;
+            }
+        });
+
+        window.addEventListener("keyup", (e) => {
+            if (e.code === "ArrowDown" || e.code === "KeyS") {
+                player.ducking = false;
+            }
+        });
+
+        canvas.addEventListener("pointerdown", () => {
+            if (autoPilot) setAutoPilot(false);
+            jump();
+        });
+
+        btnAuto.addEventListener("click", () => {
+            setAutoPilot(!autoPilot);
+            if (gameOver) resetGame();
+        });
+
+        btnSound.addEventListener("click", () => {
+            soundEnabled = !soundEnabled;
+            btnSound.textContent = `SFX: ${soundEnabled ? "ON" : "OFF"}`;
+            btnSound.classList.toggle("active", soundEnabled);
+            if (soundEnabled) playTone(660, 0.06);
+        });
+
+        btnTheme.addEventListener("click", () => {
+            darkMode = !darkMode;
+            document.body.classList.toggle("dark", darkMode);
+            btnTheme.textContent = `Theme: ${darkMode ? "Dark" : "Light"}`;
+        });
+
+        btnSave.addEventListener("click", () => {
+            const link = document.createElement("a");
+            link.download = "slow-network-runner-frame.png";
+            link.href = canvas.toDataURL("image/png");
+            link.click();
+        });
+
+        loop();
+    </script>
+</body>
+
+</html>

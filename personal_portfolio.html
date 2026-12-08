@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Mohammed Yaseer — Personal Portfolio. Curious by Nature. Different by Perspective. Exploring AI systems, automation, and engineering.">
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+    <title>MOHAMMED YASEER — Curious by Nature. Different by Perspective.</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google Fonts: Syne (Editorial Display), Plus Jakarta Sans & Inter (Clean UI), JetBrains Mono (Tech & Metadata) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Syne:wght@700;800&display=swap"
+        rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        editorial: ['Syne', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        alabaster: '#F6F7FB',
+                        obsidian: '#0F1117',
+                        slateMuted: '#475569',
+                        iris: '#6366F1',
+                        cobalt: '#2563EB',
+                        acidLime: '#BEF264',
+                        softPeriwinkle: '#E0E7FF',
+                        palePeach: '#FFE4E6',
+                        mintMist: '#DCFCE7',
+                    },
+                    animation: {
+                        'marquee': 'marquee 32s linear infinite',
+                        'blob': 'blob 14s infinite alternate ease-in-out',
+                        'spin-slow': 'spin 18s linear infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        },
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '50%': { transform: 'translate(35px, -25px) scale(1.08)' },
+                            '100%': { transform: 'translate(-25px, 20px) scale(0.95)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Subtle Light Editorial Grain Texture */
+        .bg-grain {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.028'/%3E%3C/svg%3E");
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 7px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #F6F7FB;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6366F1;
+        }
+
+        /* Light Luxury Frosted Glass Card */
+        .glass-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.68);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid rgba(255, 255, 255, 0.92);
+            box-shadow:
+                0 10px 35px -10px rgba(15, 17, 23, 0.06),
+                0 1px 3px rgba(15, 17, 23, 0.03),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, background 0.35s ease;
+        }
+
+        /* Specular Cursor Sheen on Glass Cards */
+        .glass-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(450px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                    rgba(255, 255, 255, 0.85),
+                    rgba(99, 102, 241, 0.06) 45%,
+                    transparent 80%);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glass-card:hover::before {
+            opacity: 1;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.78);
+            box-shadow:
+                0 20px 45px -12px rgba(99, 102, 241, 0.12),
+                0 4px 12px rgba(15, 17, 23, 0.04),
+                inset 0 1px 0 0 rgba(255, 255, 255, 1);
+        }
+
+        .glass-card>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Editorial Outline Text for Light Canvas */
+        .text-stroke-dark {
+            -webkit-text-stroke: 1.5px rgba(15, 17, 23, 0.24);
+            color: transparent;
+        }
+
+        /* Silhouette Cutout Layers for Light Editorial Lookbook Feel */
+        .silhouette-obsidian {
+            filter: brightness(0) saturate(100%) opacity(0.88);
+            transition: transform 0.18s ease-out;
+        }
+
+        .silhouette-accent {
+            filter: brightness(0) saturate(100%) invert(39%) sepia(85%) saturate(2256%) hue-rotate(225deg) brightness(96%) contrast(98%) blur(1px);
+            transition: transform 0.18s ease-out;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-alabaster text-obsidian font-sans antialiased selection:bg-acidLime selection:text-obsidian bg-grain overflow-x-clip relative">
+
+    <!-- Ambient Editorial Gradient Blobs -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div
+            class="absolute -top-40 -left-32 w-[34rem] h-[34rem] rounded-full bg-softPeriwinkle/70 blur-3xl animate-blob">
+        </div>
+        <div class="absolute top-1/3 -right-32 w-[30rem] h-[30rem] rounded-full bg-palePeach/55 blur-3xl animate-blob"
+            style="animation-delay: 2s;"></div>
+        <div class="absolute -bottom-40 left-1/4 w-[32rem] h-[32rem] rounded-full bg-mintMist/60 blur-3xl animate-blob"
+            style="animation-delay: 4s;"></div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- FLOATING GLASS NAVBAR                                     -->
+    <!-- ========================================================= -->
+    <header class="fixed top-4 inset-x-0 z-40 px-4 sm:px-8 pointer-events-none">
+        <nav
+            class="max-w-7xl mx-auto pointer-events-auto rounded-full bg-white/75 backdrop-blur-2xl border border-white/90 shadow-[0_8px_30px_rgba(15,17,23,0.06)] px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4">
+
+            <!-- Brand Mark -->
+            <a href="#" class="flex items-center gap-2.5 group shrink-0">
+                <div
+                    class="w-9 h-9 rounded-full bg-obsidian text-acidLime flex items-center justify-center font-editorial font-extrabold text-xs tracking-tighter group-hover:bg-iris group-hover:text-white transition-colors">
+                    MY
+                </div>
+                <div class="hidden sm:block">
+                    <span
+                        class="block font-display font-extrabold text-sm tracking-tight text-obsidian leading-none">MOHAMMED
+                        YASEER</span>
+                    <span class="block font-mono text-[10px] text-slateMuted tracking-wider mt-0.5">PORTFOLIO '26</span>
+                </div>
+            </a>
+
+            <!-- Navigation Links -->
+            <div class="hidden lg:flex items-center gap-6 text-xs font-mono uppercase tracking-wider text-slateMuted">
+                <a href="#about" class="hover:text-iris transition-colors">About</a>
+                <a href="#skills" class="hover:text-iris transition-colors">Skills</a>
+                <a href="#currently" class="hover:text-iris transition-colors">Currently</a>
+                <a href="#projects" class="hover:text-iris transition-colors">Projects</a>
+                <a href="#leadership" class="hover:text-iris transition-colors">Leadership</a>
+                <a href="#resume" class="hover:text-iris transition-colors">Resume</a>
+            </div>
+
+            <!-- Right Live IST Clock & Status Pill -->
+            <div class="flex items-center gap-2.5">
+                <span id="nav-clock"
+                    class="hidden md:inline-flex items-center px-3 py-1.5 rounded-full bg-white/80 border border-slate-200/80 font-mono text-[11px] font-semibold text-obsidian">--:--
+                    IST · POLLACHI</span>
+                <div
+                    class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-acidLime/55 border border-acidLime text-[11px] font-mono font-semibold text-obsidian">
+                    <span class="relative flex h-2 w-2">
+                        <span
+                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-600 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
+                    </span>
+                    <span id="nav-status-text">Open to collabs</span>
+                </div>
+                <a href="#connect"
+                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-obsidian text-white hover:bg-iris font-mono text-xs font-semibold transition-all active:scale-95 shadow-sm">
+                    <span>Connect</span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- 01. HERO / INTRODUCTION & SILHOUETTE PORTRAIT STAGE       -->
+    <!-- ========================================================= -->
+    <main class="pt-32 sm:pt-40 pb-20 sm:pb-28 px-4 sm:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+            <!-- Left Column: Editorial Intro -->
+            <div class="lg:col-span-7 space-y-6 sm:space-y-8 z-10">
+
+                <!-- Eyebrow Pill -->
+                <div
+                    class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-white shadow-sm font-mono text-[11px] tracking-wider text-slateMuted uppercase">
+                    <span class="px-2 py-0.5 rounded-full bg-obsidian text-acidLime font-bold">PERSONAL PORTFOLIO</span>
+                    <span>SYSTEMS. DECISIONS. EXECUTION.</span>
+                </div>
+
+                <!-- Main Headline -->
+                <h1 id="hero-headline"
+                    class="font-editorial font-extrabold text-4xl sm:text-6xl xl:text-[4.4rem] leading-[1.01] tracking-tight text-obsidian uppercase">
+                    THINK DIFFERENT.<br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-iris via-cobalt to-obsidian">BUILD
+                        BEYOND.</span>
+                </h1>
+
+                <!-- Personal Positioning Subtitle -->
+                <p id="hero-subtitle" class="text-base sm:text-lg text-slateMuted max-w-xl leading-relaxed">
+                    I'm <strong class="text-obsidian font-semibold">Mohammed Yaseer</strong> — curious by nature,
+                    different by perspective. Exploring technology, building intelligent experiences and turning
+                    curiosity
+                    into creation.
+                </p>
+
+                <!-- Primary & Secondary Action Buttons (Locked Visitor View) -->
+                <div class="flex flex-wrap items-center gap-3.5 pt-1">
+                    <a href="#projects"
+                        class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-obsidian text-white hover:bg-iris font-semibold text-sm shadow-lg shadow-obsidian/10 transition-all active:scale-95">
+                        <span>Explore Projects</span>
+                        <i data-lucide="arrow-down-right" class="w-4 h-4 text-acidLime"></i>
+                    </a>
+                    <a href="#resume"
+                        class="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-white/80 hover:bg-white backdrop-blur-md border border-white text-obsidian font-semibold text-sm shadow-sm transition-all active:scale-95">
+                        <i data-lucide="file-text" class="w-4 h-4 text-iris"></i>
+                        <span>Resume Snapshot</span>
+                    </a>
+                </div>
+
+                <!-- Crisp Brand Logo Social Pills -->
+                <div id="hero-socials" class="flex flex-wrap items-center gap-2.5 pt-2"></div>
+            </div>
+
+            <!-- Right Column: Multi-Layered Silhouette Shadow Portrait Stage + Embossed Brand Seal -->
+            <div class="lg:col-span-5 flex flex-col items-center justify-center">
+                <div id="hero-stage"
+                    class="relative w-full max-w-[345px] sm:max-w-[385px] aspect-[4/5] flex items-center justify-center select-none">
+
+                    <!-- EMBOSSED ROTATING CIRCULAR BRAND SEAL -->
+                    <div class="group/seal absolute -top-6 -right-4 sm:-right-7 z-30 w-28 h-28 rounded-full bg-white/85 backdrop-blur-2xl border border-white shadow-[0_14px_34px_rgba(15,17,23,0.12)] flex items-center justify-center transition-transform duration-300 hover:scale-105"
+                        title="Official Personal Seal — Mohammed Yaseer">
+                        <div class="absolute inset-1.5 rounded-full border border-obsidian/10"></div>
+                        <svg class="w-24 h-24 animate-spin-slow group-hover/seal:[animation-play-state:paused] text-obsidian"
+                            viewBox="0 0 100 100">
+                            <defs>
+                                <path id="badgePath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" />
+                            </defs>
+                            <text font-size="7.3" font-family="JetBrains Mono, monospace" font-weight="700"
+                                fill="currentColor" letter-spacing="1.65">
+                                <textPath href="#badgePath">MOHAMMED YASEER · SYSTEMS · DECISIONS · EXECUTION ·
+                                </textPath>
+                            </text>
+                        </svg>
+                        <!-- Center Embossed Monogram Stamp -->
+                        <div
+                            class="w-10 h-10 rounded-full bg-obsidian text-acidLime border border-white/20 shadow-inner flex flex-col items-center justify-center absolute">
+                            <span class="font-editorial font-extrabold text-xs tracking-tighter leading-none">MY</span>
+                            <span class="w-3 h-[1.5px] bg-acidLime/80 mt-0.5 rounded-full"></span>
+                        </div>
+                    </div>
+
+                    <!-- LAYER 1: Hard Deep Obsidian Silhouette Shadow (Mouse Parallax) -->
+                    <div id="shadow-back"
+                        class="absolute inset-0 rounded-[2.25rem] overflow-hidden -translate-x-4 translate-y-4 bg-obsidian pointer-events-none z-0 shadow-xl">
+                        <img id="silhouette-img-back" src="" alt=""
+                            class="hidden w-full h-full object-cover silhouette-obsidian scale-105">
+                        <div id="silhouette-svg-back"
+                            class="w-full h-full flex items-end justify-center pt-10 opacity-95">
+                            <svg viewBox="0 0 320 400" class="w-full h-full fill-obsidian">
+                                <circle cx="160" cy="118" r="54" />
+                                <path d="M58 400 C62 282, 102 225, 160 225 C218 225, 258 282, 262 400 Z" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- LAYER 2: Accent Color Silhouette Cutout Shadow (Mouse Parallax) -->
+                    <div id="shadow-accent"
+                        class="absolute inset-0 rounded-[2.25rem] overflow-hidden translate-x-4 -translate-y-3 bg-iris/25 border border-iris/40 pointer-events-none z-10">
+                        <img id="silhouette-img-accent" src="" alt=""
+                            class="hidden w-full h-full object-cover silhouette-accent">
+                        <div id="silhouette-svg-accent"
+                            class="w-full h-full flex items-end justify-center pt-10 opacity-75">
+                            <svg viewBox="0 0 320 400" class="w-full h-full fill-iris">
+                                <circle cx="160" cy="118" r="54" />
+                                <path d="M58 400 C62 282, 102 225, 160 225 C218 225, 258 282, 262 400 Z" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- LAYER 3: Frosted Glass Framed Main Portrait -->
+                    <div id="portrait-card"
+                        class="relative z-20 w-full h-full rounded-[2.25rem] overflow-hidden border-2 border-white bg-gradient-to-b from-white/90 via-softPeriwinkle/45 to-white/80 backdrop-blur-xl shadow-[0_25px_50px_-12px_rgba(15,17,23,0.18)] group transition-transform duration-200 ease-out">
+                        <!-- Real Photo Image (Shown automatically when SITE_CONFIG.heroPortrait is set) -->
+                        <img id="main-portrait" src="" alt="Mohammed Yaseer Portrait"
+                            class="hidden w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                        <!-- Editorial Silhouette Placeholder (Shown when SITE_CONFIG.heroPortrait is empty) -->
+                        <div id="portrait-placeholder"
+                            class="w-full h-full relative flex flex-col items-center justify-end overflow-hidden">
+                            <div
+                                class="absolute inset-0 bg-[radial-gradient(circle_at_50%_28%,rgba(99,102,241,0.22),transparent_65%)]">
+                            </div>
+                            <span
+                                class="absolute top-6 left-6 font-mono text-[10px] uppercase tracking-[0.22em] text-obsidian/50 font-semibold">VISUAL
+                                SIGNATURE </span>
+                            <svg viewBox="0 0 320 400"
+                                class="w-[88%] h-[88%] drop-shadow-[0_18px_28px_rgba(15,17,23,0.25)] transition-transform duration-500 group-hover:scale-105">
+                                <defs>
+                                    <linearGradient id="editorialSilGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#0F1117" />
+                                        <stop offset="65%" stop-color="#1E1B4B" />
+                                        <stop offset="100%" stop-color="#4F46E5" />
+                                    </linearGradient>
+                                </defs>
+                                <circle cx="160" cy="122" r="54" fill="url(#editorialSilGrad)" />
+                                <path d="M56 400 C60 280, 102 224, 160 224 C218 224, 260 280, 264 400 Z"
+                                    fill="url(#editorialSilGrad)" />
+                            </svg>
+                        </div>
+
+                        <!-- Light Glass Gradient Footer Inside Portrait -->
+                        <div
+                            class="absolute inset-x-3 bottom-3 p-4 rounded-2xl bg-white/85 backdrop-blur-xl border border-white flex items-center justify-between shadow-sm">
+                            <div>
+                                <span
+                                    class="block font-mono text-[10px] uppercase tracking-widest text-iris font-bold">Independent
+                                    Thinker</span>
+                                <h2
+                                    class="font-display font-extrabold text-base sm:text-lg text-obsidian tracking-tight leading-tight">
+                                    MOHAMMED YASEER</h2>
+                            </div>
+                            <span
+                                class="px-2.5 py-1 rounded-lg bg-obsidian text-acidLime font-mono text-[10px] font-bold tracking-wider">MY
+                                · '26</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Shadow Aura Switcher -->
+                <div
+                    class="mt-8 inline-flex items-center gap-1.5 p-1.5 rounded-full bg-white/80 backdrop-blur-xl border border-white shadow-sm">
+                    <span class="pl-3 pr-1 font-mono text-[11px] text-slateMuted uppercase">Silhouette:</span>
+                    <button onclick="setShadowAura('iris')"
+                        class="aura-btn px-3 py-1 rounded-full text-xs font-mono font-semibold bg-obsidian text-white transition"
+                        data-aura="iris">Iris & Noir</button>
+                    <button onclick="setShadowAura('lime')"
+                        class="aura-btn px-3 py-1 rounded-full text-xs font-mono text-slateMuted hover:text-obsidian transition"
+                        data-aura="lime">Acid Lime</button>
+                    <button onclick="setShadowAura('obsidian')"
+                        class="aura-btn px-3 py-1 rounded-full text-xs font-mono text-slateMuted hover:text-obsidian transition"
+                        data-aura="obsidian">Obsidian</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- 02. ABOUT ME — PERSPECTIVE & PHILOSOPHY                   -->
+    <!-- ========================================================= -->
+    <section id="about" class="py-20 sm:py-28 px-4 sm:px-8 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+            <div>
+                <span class="font-mono text-xs uppercase tracking-[0.2em] text-iris font-semibold">// 01. ABOUT
+                    ME</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-obsidian mt-1">
+                    Curious by Nature. <span class="text-stroke-dark">Different by Perspective.</span>
+                </h2>
+            </div>
+            <p
+                class="font-mono text-xs sm:text-sm font-semibold text-obsidian bg-acidLime/60 border border-acidLime px-4 py-2 rounded-full self-start md:self-auto">
+                Still exploring. Always evolving. Building my own path.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+            <!-- Personal Narrative Card (7 Columns) -->
+            <div class="glass-card lg:col-span-7 rounded-[2rem] p-7 sm:p-10 flex flex-col justify-between">
+                <div class="space-y-4 text-slateMuted text-base sm:text-[17px] leading-relaxed">
+                    <div
+                        class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-iris/10 text-iris font-mono text-xs font-semibold mb-1">
+                        <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+                        <span>THE MINDSET</span>
+                    </div>
+                    <p class="text-obsidian font-medium text-lg sm:text-xl leading-snug">
+                        I'm Mohammed Yaseer — an independent thinker, curious mind and someone who loves exploring new
+                        possibilities.
+                    </p>
+                    <p>
+                        Currently pursuing a <strong class="text-obsidian font-semibold">B.E. in Electronics and
+                            Communication Engineering</strong>, I'm interested in understanding how technology works,
+                        how ideas evolve and how creative thinking can turn possibilities into reality.
+                    </p>
+                    <p>
+                        I see myself as someone who does not want to be restricted by a single path or definition. I
+                        enjoy questioning things, exploring different perspectives, experimenting with ideas and
+                        continuously evolving.
+                    </p>
+                    <p class="text-obsidian font-medium">
+                        I believe in thinking independently, staying curious and creating something meaningful rather
+                        than simply following the crowd.
+                    </p>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-obsidian/10 flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-2xl bg-obsidian text-acidLime flex items-center justify-center">
+                            <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs font-mono text-slateMuted">ACADEMIC FOUNDATION</div>
+                            <div class="text-sm font-bold text-obsidian">B.E. Electronics & Communication Engineering
+                                (Class of 2028)</div>
+                        </div>
+                    </div>
+                    <span class="font-mono text-xs text-iris font-semibold">MCET · Pollachi</span>
+                </div>
+            </div>
+
+            <!-- Philosophy & Core Pillars (5 Columns) -->
+            <div class="lg:col-span-5 flex flex-col gap-4 justify-between">
+                <div class="glass-card rounded-3xl p-6 flex items-start gap-4">
+                    <div
+                        class="w-11 h-11 rounded-2xl bg-iris/10 text-iris flex items-center justify-center shrink-0 font-mono font-bold text-sm">
+                        01
+                    </div>
+                    <div>
+                        <h3 class="font-display font-extrabold text-lg text-obsidian">Systems.</h3>
+                        <p class="text-sm text-slateMuted mt-1 leading-relaxed">
+                            Understanding how hardware, intelligent software, and workflows connect beneath the surface.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-3xl p-6 flex items-start gap-4">
+                    <div
+                        class="w-11 h-11 rounded-2xl bg-acidLime/60 text-obsidian flex items-center justify-center shrink-0 font-mono font-bold text-sm">
+                        02
+                    </div>
+                    <div>
+                        <h3 class="font-display font-extrabold text-lg text-obsidian">Decisions.</h3>
+                        <p class="text-sm text-slateMuted mt-1 leading-relaxed">
+                            Thinking independently, questioning defaults, and evaluating ideas from multiple
+                            perspectives.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-3xl p-6 flex items-start gap-4">
+                    <div
+                        class="w-11 h-11 rounded-2xl bg-obsidian text-acidLime flex items-center justify-center shrink-0 font-mono font-bold text-sm">
+                        03
+                    </div>
+                    <div>
+                        <h3 class="font-display font-extrabold text-lg text-obsidian">Execution.</h3>
+                        <p class="text-sm text-slateMuted mt-1 leading-relaxed">
+                            Turning raw curiosity into working prototypes, experiments, and meaningful digital
+                            experiences.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 03. SKILLS & TOOLS (CATEGORIZED CAPABILITY MATRIX)        -->
+    <!-- ========================================================= -->
+    <section id="skills" class="py-16 sm:py-24 px-4 sm:px-8 max-w-7xl mx-auto">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6">
+            <div>
+                <span class="font-mono text-xs uppercase tracking-[0.2em] text-iris font-semibold">// 02. CAPABILITIES &
+                    ARSENAL</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-obsidian mt-1">
+                    Skills & <span class="text-stroke-dark">Tools</span>
+                </h2>
+                <p class="text-slateMuted text-sm sm:text-base mt-2 max-w-xl">
+                    Learning continuously, experimenting practically and building real-world solutions.
+                </p>
+            </div>
+            <div
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-white/75 backdrop-blur-md border border-white shadow-sm text-xs font-mono text-slateMuted">
+                <i data-lucide="layers" class="w-4 h-4 text-iris"></i>
+                <span>6 Core Domains · Categorized Without Arbitrary Scores</span>
+            </div>
+        </div>
+
+        <!-- 6-Domain Glass Grid (Rendered from SITE_CONFIG) -->
+        <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 04. CURRENTLY — LIVING 4-CARD BENTO GRID                  -->
+    <!-- ========================================================= -->
+    <section id="currently" class="py-20 sm:py-28 px-4 sm:px-8 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+            <div>
+                <span class="font-mono text-xs uppercase tracking-[0.2em] text-iris font-semibold">// 03. ACTIVE
+                    MOMENTUM</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-obsidian mt-1">
+                    Currently <span class="text-stroke-dark">Doing</span>
+                </h2>
+                <p class="text-slateMuted text-sm sm:text-base mt-2">
+                    Learn by building. Build by experimenting. Improve through execution.
+                </p>
+            </div>
+            <div
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 border border-white font-mono text-xs font-semibold text-obsidian shadow-sm self-start md:self-auto">
+                <span class="w-2 h-2 rounded-full bg-iris animate-pulse"></span>
+                <span>FOCUS SNAPSHOT · 2026</span>
+            </div>
+        </div>
+
+        <!-- 4-Card Living Bento Grid (Studying, Building, Learning, Exploring) -->
+        <div id="currently-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 05. PROJECTS & EXPERIMENTS SHOWCASE                       -->
+    <!-- ========================================================= -->
+    <section id="projects" class="py-20 sm:py-28 px-4 sm:px-8 max-w-7xl mx-auto">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6">
+            <div>
+                <span class="font-mono text-xs uppercase tracking-[0.2em] text-iris font-semibold">// 04. WORK &amp;
+                    LABS</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-obsidian mt-1">
+                    Projects & <span class="text-stroke-dark">Experiments</span>
+                </h2>
+                <p class="text-slateMuted text-sm sm:text-base mt-2">
+                    Ideas evolve. Experiments become prototypes. Prototypes become products.
+                </p>
+            </div>
+
+            <!-- Domain Filter Tabs -->
+            <div id="project-filters"
+                class="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-white/80 backdrop-blur-xl border border-white shadow-sm self-start lg:self-auto">
+                <button onclick="filterProjects('ALL')"
+                    class="proj-filter-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold bg-obsidian text-white transition"
+                    data-cat="ALL">All (8)</button>
+                <button onclick="filterProjects('COMPLETED')"
+                    class="proj-filter-btn px-3.5 py-2 rounded-xl font-mono text-xs text-slateMuted hover:text-obsidian transition"
+                    data-cat="COMPLETED">Completed (2)</button>
+                <button onclick="filterProjects('AI & Systems')"
+                    class="proj-filter-btn px-3.5 py-2 rounded-xl font-mono text-xs text-slateMuted hover:text-obsidian transition"
+                    data-cat="AI & Systems">AI & Systems</button>
+                <button onclick="filterProjects('Automation')"
+                    class="proj-filter-btn px-3.5 py-2 rounded-xl font-mono text-xs text-slateMuted hover:text-obsidian transition"
+                    data-cat="Automation">Automation</button>
+                <button onclick="filterProjects('Digital Products')"
+                    class="proj-filter-btn px-3.5 py-2 rounded-xl font-mono text-xs text-slateMuted hover:text-obsidian transition"
+                    data-cat="Digital Products">Digital Products</button>
+            </div>
+        </div>
+
+        <!-- Projects Grid (Rendered from SITE_CONFIG) -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 06. LEADERSHIP & EXPERIENCE (VERTICAL GLASS TIMELINE)     -->
+    <!-- ========================================================= -->
+    <section id="leadership" class="py-16 sm:py-24 px-4 sm:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+            <!-- Left Sticky Context & Capabilities (5 Columns) -->
+            <div class="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-[0.2em] text-iris font-semibold">// 05. LEADERSHIP
+                        JOURNEY</span>
+                    <h2
+                        class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-obsidian mt-1 leading-[1.08]">
+                        Taking Initiative.<br>Leading Teams.<br><span class="text-stroke-dark">Creating Impact.</span>
+                    </h2>
+                </div>
+                <p class="text-slateMuted text-sm sm:text-base leading-relaxed">
+                    Throughout my college journey at <strong class="text-obsidian font-semibold">Dr. Mahalingam College
+                        of Engineering & Technology</strong>, I've actively participated in student leadership,
+                    organizational activities, entrepreneurship initiatives and event coordination.
+                </p>
+
+                <div class="glass-card rounded-3xl p-6 border-l-4 border-l-iris">
+                    <p class="text-sm sm:text-base font-medium text-obsidian italic leading-relaxed">
+                        "Leadership isn't simply about holding a position. It's about being accountable, working with
+                        people and making things happen."
+                    </p>
+                </div>
+
+                <div class="glass-card rounded-3xl p-6">
+                    <h3
+                        class="font-mono text-xs uppercase tracking-wider font-bold text-obsidian mb-4 flex items-center gap-2">
+                        <i data-lucide="award" class="w-4 h-4 text-iris"></i>
+                        Core Leadership Capabilities
+                    </h3>
+                    <div id="leadership-capabilities" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+
+            <!-- Right Vertical Timeline of All 5 Roles (7 Columns) -->
+            <div
+                class="lg:col-span-7 relative pl-6 sm:pl-8 before:content-[''] before:absolute before:left-[11px] sm:before:left-[15px] before:top-3 before:bottom-3 before:w-[2px] before:bg-gradient-to-b before:from-iris before:via-cobalt/40 before:to-slate-300">
+                <div id="leadership-timeline" class="space-y-6"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 07. RESUME & PROFESSIONAL PROFILE (SAMPLE DOCUMENT CARD)  -->
+    <!-- ========================================================= -->
+    <section id="resume" class="py-16 sm:py-24 px-4 sm:px-8 max-w-7xl mx-auto">
+        <div class="glass-card rounded-[2.5rem] p-7 sm:p-12 md:p-14">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+                <!-- Left Copy & Education (7 Columns) -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div>
+                        <span class="font-mono text-xs uppercase tracking-[0.2em] text-iris font-semibold">// 06.
+                            RESUME & PROFESSIONAL PROFILE</span>
+                        <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-obsidian mt-1">
+                            A Snapshot of My Journey.
+                        </h2>
+                    </div>
+                    <p class="text-slateMuted text-base leading-relaxed">
+                        Explore my academic background, experiences, skills and the journey behind the work I do. My
+                        resume offers a closer look at my education, technical interests, leadership experiences and
+                        professional development.
+                    </p>
+                    <p class="font-mono text-xs sm:text-sm font-semibold text-obsidian">
+                        View my journey. Explore my experience.
+                    </p>
+
+                    <div
+                        class="p-5 rounded-2xl bg-white/75 border border-white shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-start gap-3.5">
+                            <div
+                                class="w-11 h-11 rounded-2xl bg-iris/10 text-iris flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-base sm:text-lg text-obsidian">B.E. — Electronics
+                                    and Communication Engineering</h3>
+                                <p class="text-xs sm:text-sm text-slateMuted">Dr. Mahalingam College of Engineering &
+                                    Technology, Pollachi</p>
+                            </div>
+                        </div>
+                        <span
+                            class="self-start sm:self-center px-3 py-1 rounded-full bg-acidLime/60 font-mono text-xs font-bold text-[#1A2E05] shrink-0">Class
+                            of 2028</span>
+                    </div>
+                </div>
+
+                <!-- Right Sample Document Card (5 Columns) -->
+                <div class="lg:col-span-5">
+                    <div
+                        class="rounded-[2rem] bg-gradient-to-br from-white/95 via-white/80 to-softPeriwinkle/60 border border-white p-7 shadow-xl">
+                        <div class="flex items-center justify-between mb-6">
+                            <div
+                                class="w-14 h-14 rounded-2xl bg-obsidian text-acidLime flex items-center justify-center shadow-md">
+                                <i data-lucide="file-badge-2" class="w-7 h-7"></i>
+                            </div>
+                            <span
+                                class="px-3 py-1 rounded-full bg-iris/10 text-iris font-mono text-xs font-bold">Curriculum
+                                Vitae · PDF</span>
+                        </div>
+
+                        <div class="space-y-1 mb-6">
+                            <p id="resume-status-badge"
+                                class="font-mono text-xs text-slateMuted uppercase tracking-wider">Sample Placeholder
+                            </p>
+                            <h3 id="resume-filename"
+                                class="font-display font-extrabold text-xl sm:text-2xl text-obsidian">
+                                MOHAMMED_YASEER_CV.pdf</h3>
+                            <p id="resume-updated-label" class="font-mono text-xs text-slateMuted">Updated periodically
+                            </p>
+                        </div>
+
+                        <button onclick="handleResumeDownload()"
+                            class="w-full py-3.5 px-5 rounded-2xl bg-obsidian text-white hover:bg-iris font-semibold text-sm flex items-center justify-center gap-2.5 shadow-lg shadow-obsidian/10 transition-all active:scale-95">
+                            <i data-lucide="download" class="w-4 h-4 text-acidLime"></i>
+                            <span>Download My Resume</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- KINETIC MARQUEE DIVIDER                                   -->
+    <!-- ========================================================= -->
+    <div class="relative py-4 bg-obsidian text-white overflow-hidden my-6 shadow-lg">
+        <div
+            class="flex whitespace-nowrap animate-marquee font-display font-extrabold text-lg sm:text-xl tracking-wider uppercase">
+            <span class="mx-6 text-acidLime">✦ MOHAMMED YASEER</span>
+            <span class="mx-6">✦ THINK DIFFERENT · BUILD BEYOND</span>
+            <span class="mx-6 text-acidLime">✦ SYSTEMS. DECISIONS. EXECUTION.</span>
+            <span class="mx-6">✦ AI & INTELLIGENT SYSTEMS</span>
+            <span class="mx-6 text-acidLime">✦ ELECTRONICS & COMMUNICATION</span>
+            <span class="mx-6">✦ CURIOUS BY NATURE</span>
+            <span class="mx-6 text-acidLime">✦ MOHAMMED YASEER</span>
+            <span class="mx-6">✦ THINK DIFFERENT · BUILD BEYOND</span>
+            <span class="mx-6 text-acidLime">✦ SYSTEMS. DECISIONS. EXECUTION.</span>
+            <span class="mx-6">✦ AI & INTELLIGENT SYSTEMS</span>
+            <span class="mx-6 text-acidLime">✦ ELECTRONICS & COMMUNICATION</span>
+            <span class="mx-6">✦ CURIOUS BY NATURE</span>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- CONTACT & SOCIAL LINKS                                -->
+    <!-- ========================================================= -->
+    <footer id="connect" class="pt-14 pb-12 px-4 sm:px-8 max-w-7xl mx-auto">
+        <div class="glass-card rounded-[2.5rem] p-8 sm:p-14 md:p-16 text-center overflow-hidden">
+            <span class="inline-block font-mono text-xs uppercase tracking-[0.25em] text-iris font-bold mb-3">// 07.
+                LET'S CONNECT</span>
+            <h2
+                class="font-display font-extrabold text-4xl sm:text-6xl md:text-7xl tracking-tight text-obsidian leading-[1.02] mb-5">
+                Every Interesting Idea Starts<br class="hidden sm:inline"> With a <span
+                    class="text-transparent bg-clip-text bg-gradient-to-r from-iris to-cobalt">Conversation.</span>
+            </h2>
+            <p class="text-slateMuted max-w-2xl mx-auto text-base sm:text-lg leading-relaxed mb-8">
+                Whether it's a project, an opportunity, a collaboration or simply an interesting conversation, I'm
+                always
+                open to connecting with people who think, create and build.
+            </p>
+
+            <!-- Email Copy Pill -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-12">
+                <button onclick="copyEmail()"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl bg-obsidian text-white hover:bg-iris font-semibold text-sm sm:text-base shadow-lg shadow-obsidian/10 transition-all active:scale-95">
+                    <span id="contact-mail-icon" class="text-acidLime"></span>
+                    <span id="contact-email-display">mohammedyaseer1925@gmail.com</span>
+                    <span class="px-2 py-0.5 rounded-md bg-white/15 font-mono text-[10px] uppercase">Copy</span>
+                </button>
+            </div>
+
+            <!-- Social Platform Cards -->
+            <div id="footer-socials" class="grid grid-cols-1 sm:grid-cols-2 max-w-2xl mx-auto gap-4 text-left mb-12">
+            </div>
+
+            <!-- Final Personal Sign-Off -->
+            <div class="pt-8 border-t border-obsidian/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="text-left">
+                    <p class="font-display font-extrabold text-lg text-obsidian tracking-tight">MOHAMMED YASEER</p>
+                    <p class="font-mono text-xs text-iris font-semibold">Systems. Decisions. Execution.</p>
+                </div>
+                <p class="text-sm font-medium text-slateMuted italic">
+                    "Have something interesting in mind? Let's make it happen."
+                </p>
+            </div>
+        </div>
+
+        <div
+            class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-slateMuted px-2">
+            <span>© 2026 MOHAMMED YASEER. PERSONAL PORTFOLIO.</span>
+            <span>THINK DIFFERENT · BUILD BEYOND.</span>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- PROJECT CASE STUDY GLASS MODAL                            -->
+    <!-- ========================================================= -->
+    <div id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"
+        onclick="if (event.target === this) closeProjectModal()"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/40 backdrop-blur-md">
+        <div
+            class="relative w-full max-w-xl rounded-[2rem] bg-white/95 backdrop-blur-2xl border border-white p-7 sm:p-9 shadow-2xl">
+            <button onclick="closeProjectModal()" aria-label="Close project details"
+                class="absolute top-6 right-6 w-10 h-10 rounded-full bg-slate-100 hover:bg-obsidian hover:text-white flex items-center justify-center transition">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span id="modal-stage-badge" class="px-3 py-1 rounded-full font-mono text-xs font-bold"></span>
+                <span id="modal-category" class="font-mono text-xs text-slateMuted"></span>
+            </div>
+            <h3 id="modal-title" class="font-display font-extrabold text-2xl sm:text-3xl text-obsidian mb-3"></h3>
+            <p id="modal-desc" class="text-slateMuted text-sm sm:text-base leading-relaxed mb-5"></p>
+            <div class="p-4 rounded-2xl bg-alabaster border border-slate-200/70 mb-5">
+                <span class="block font-mono text-[10px] uppercase tracking-wider text-iris font-bold mb-1">Vision &
+                    System Architecture</span>
+                <p id="modal-notes" class="text-xs sm:text-sm text-obsidian leading-relaxed"></p>
+            </div>
+            <div class="mb-6">
+                <span class="block font-mono text-[10px] uppercase tracking-wider text-slateMuted mb-2">Technologies &
+                    Concepts</span>
+                <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+            </div>
+            <div id="modal-links" class="flex flex-wrap items-center gap-3"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast"
+        class="fixed bottom-6 right-6 z-50 translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-obsidian text-white shadow-2xl">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-acidLime"></i>
+            <span id="toast-message" class="font-mono text-xs sm:text-sm">Updated!</span>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- CENTRAL EDITABLE CONFIGURATION (SITE_CONFIG)              -->
+    <!-- Edit your photo path, social links, resume, & content     -->
+    <!-- right here in Antigravity before deploying to Vercel.     -->
+    <!-- ========================================================= -->
+    <script>
+        const SITE_CONFIG = {
+            // PORTRAIT & IDENTITY
+            // Leave heroPortrait as "" to display the editorial silhouette signature.
+            // When ready, paste your cutout photo path (e.g., "./assets/yaseer.png") or URL.
+            heroPortrait: "./assets/yaseer.png",
+            profile: {
+                name: "MOHAMMED YASEER",
+                status: "Open to collabs"
+            },
+
+            // RESUME / CV CONFIGURATION
+            // Paste your PDF path (e.g., "./assets/MOHAMMED_YASEER_CV.pdf") into fileUrl when ready.
+            resume: {
+                enabled: true,
+                fileName: "MOHAMMED_YASEER_CV.pdf",
+                fileUrl: "./assets/MOHAMMED_YASEER_CV.pdf",
+                updatedLabel: "Updated Periodically"
+            },
+
+            // SOCIAL MEDIA & CONTACT LINKS
+            // Set active: true and add your real URL when connecting each profile.
+            socials: {
+                linkedin: {
+                    label: "LinkedIn",
+                    handle: "Mohammed Yaseer",
+                    subtitle: "Professional connections, career updates and opportunities.",
+                    url: "https://www.linkedin.com/in/mohammed-yaseer21",
+                    active: true
+                },
+                github: {
+                    label: "GitHub",
+                    handle: "@mohammedyaseer",
+                    subtitle: "My development work, experiments and technical projects.",
+                    url: "https://github.com/yaseer-111",
+                    active: true
+                },
+                email: {
+                    label: "Email",
+                    address: "mohammedyaseer1925@gmail.com",
+                    active: true
+                }
+            },
+
+            // SKILLS & TOOLS (CATEGORIZED CAPABILITIES)
+            skills: [
+                {
+                    domain: "AI & Intelligent Systems",
+                    icon: "bot",
+                    accent: "bg-iris/10 text-iris",
+                    items: ["Artificial Intelligence", "AI Assistants & Agents", "Agentic Workflows", "Prompt Engineering", "API Integrations", "AI Automation"]
+                },
+                {
+                    domain: "Development",
+                    icon: "code-2",
+                    accent: "bg-cobalt/10 text-cobalt",
+                    items: ["HTML", "CSS", "JavaScript", "React", "Python", "Backend Development"]
+                },
+                {
+                    domain: "Automation & Productivity",
+                    icon: "workflow",
+                    accent: "bg-acidLime/65 text-[#1A2E05]",
+                    items: ["n8n", "Workflow Automation", "System Design", "Process Automation"]
+                },
+                {
+                    domain: "Design & Creativity",
+                    icon: "palette",
+                    accent: "bg-rose-500/10 text-rose-600",
+                    items: ["UI/UX Design", "Website Design", "Digital Product Design", "Interface Prototyping"]
+                },
+                {
+                    domain: "Engineering & Technology",
+                    icon: "cpu",
+                    accent: "bg-emerald-500/10 text-emerald-700",
+                    items: ["Electronics & Communication Engineering", "Embedded Systems", "Computer Architecture", "Linux Fundamentals", "GPU Computing Exploration"]
+                },
+                {
+                    domain: "Tools & Platforms",
+                    icon: "wrench",
+                    accent: "bg-obsidian text-acidLime",
+                    items: ["Google Gemini", "Antigravity", "Supabase", "GitHub", "Vercel"]
+                }
+            ],
+
+            // CURRENTLY DOING (4 LIVING BENTO CARDS)
+            currently: [
+                {
+                    id: "Studying",
+                    icon: "graduation-cap",
+                    accent: "bg-iris/10 text-iris",
+                    title: "Studying",
+                    badge: "ACADEMICS",
+                    description: "Pursuing B.E. in Electronics and Communication Engineering at Dr. Mahalingam College of Engineering & Technology. Exploring the fundamentals of electronics, computing, communication systems and engineering."
+                },
+                {
+                    id: "Building",
+                    icon: "cpu",
+                    accent: "bg-obsidian text-acidLime",
+                    title: "Building",
+                    badge: "PROTOTYPES",
+                    description: "Experimenting with AI-powered personal assistants, intelligent systems, automation workflows and digital products. Turning ideas into prototypes and practical experiences."
+                },
+                {
+                    id: "Learning",
+                    icon: "book-open",
+                    accent: "bg-acidLime/65 text-[#1A2E05]",
+                    title: "Learning",
+                    badge: "DEEP DIVES",
+                    description: "Currently expanding my knowledge in Artificial Intelligence & Agentic Systems, Python & Software Development, AI Automation & API Integrations, GPU Computing, and UI/UX & Digital Product Development."
+                },
+                {
+                    id: "Exploring",
+                    icon: "compass",
+                    accent: "bg-emerald-500/10 text-emerald-700",
+                    title: "Exploring",
+                    badge: "HORIZONS",
+                    description: "Exploring new technology & emerging AI tools, digital business opportunities, product development & entrepreneurship, content creation & personal branding, and systems that improve productivity and execution."
+                }
+            ],
+
+            // PROJECTS & EXPERIMENTS
+            projects: [
+                {
+                    title: "Discover-Thalavadi",
+                    category: "Digital Products",
+                    stage: "Completed",
+                    icon: "compass",
+                    summary: "Discover Thalavadi Tourism, Agriculture, Wildlife and Culture Portal.",
+                    architecture: "Public web portal built to showcase Thalavadi's tourism destinations, agriculture, wildlife, and local cultural heritage in a structured digital experience.",
+                    tags: ["Web Portal", "Tourism & Culture", "Agriculture & Wildlife"],
+                    githubUrl: "https://github.com/yaseer-111/Discover-Thalavadi",
+                    liveUrl: ""
+                },
+                {
+                    title: "CONTROL-SYSTEMS",
+                    category: "AI & Systems",
+                    stage: "Completed",
+                    icon: "activity",
+                    summary: "A Python-based control systems project featuring simulation, graphical user interface, and testing tools for learning and experimenting with control engineering.",
+                    architecture: "Python application combining control engineering simulation models, an interactive GUI, and integrated testing utilities for hands-on experimentation.",
+                    tags: ["Python", "Control Engineering", "Simulation", "GUI", "Testing Tools"],
+                    githubUrl: "https://github.com/yaseer-111/CONTROL-SYSTEMS",
+                    liveUrl: ""
+                },
+                {
+                    title: "M.U.F.A.S.A.",
+                    category: "AI & Systems",
+                    stage: "Active Prototype",
+                    icon: "brain-circuit",
+                    summary: "A personal AI assistant designed around conversational intelligence, contextual understanding and personal assistance.",
+                    architecture: "Built around persistent context memory, natural multi-turn reasoning, and modular tool execution to act as an intelligent personal co-pilot.",
+                    tags: ["AI Assistant", "Contextual Memory", "Prompt Architecture", "Python"],
+                    githubUrl: "",
+                    liveUrl: ""
+                },
+                {
+                    title: "TRINITY ENGINE",
+                    category: "AI & Systems",
+                    stage: "Active Prototype",
+                    icon: "git-fork",
+                    summary: "A multi-perspective decision-making framework combining possibility exploration, critical analysis and final evaluation.",
+                    architecture: "Orchestrates three distinct cognitive passes—Divergent Explorer, Critical Auditor, and Synthesis Judge—to stress-test complex decisions.",
+                    tags: ["Multi-Agent Reasoning", "Decision Systems", "LLM Orchestration"],
+                    githubUrl: "",
+                    liveUrl: ""
+                },
+                {
+                    title: "AUREON OPPORTUNITY ENGINE",
+                    category: "Automation",
+                    stage: "Active Prototype",
+                    icon: "radar",
+                    summary: "An AI-powered opportunity discovery and analysis system exploring research, automation and intelligent workflows.",
+                    architecture: "Automates signal gathering, structured filtering, and actionable opportunity scoring via n8n workflows and LLM analysis.",
+                    tags: ["n8n", "AI Automation", "Research Workflows", "System Design"],
+                    githubUrl: "",
+                    liveUrl: ""
+                },
+                {
+                    title: "POS — Personal Operating System",
+                    category: "Digital Products",
+                    stage: "Concept",
+                    icon: "layout-dashboard",
+                    summary: "An experimental personal productivity and digital operating system.",
+                    architecture: "Unifies daily priorities, knowledge capture, project tracking, and execution metrics inside one cohesive workspace.",
+                    tags: ["Systems Thinking", "Productivity", "Product Architecture"],
+                    githubUrl: "",
+                    liveUrl: ""
+                },
+                {
+                    title: "Resume Generator",
+                    category: "Digital Products",
+                    stage: "Concept",
+                    icon: "file-check-2",
+                    summary: "A concept for creating professional resumes through an intelligent, user-friendly interface.",
+                    architecture: "Designed to transform raw student and builder achievements into clean, ATS-ready typography without formatting friction.",
+                    tags: ["UI/UX", "React", "Document Generation"],
+                    githubUrl: "",
+                    liveUrl: ""
+                },
+                {
+                    title: "School ERP / SaaS",
+                    category: "Digital Products",
+                    stage: "Concept",
+                    icon: "school",
+                    summary: "An idea for a digital management platform for educational institutions.",
+                    architecture: "Structured multi-role portal concept streamlining academic records, attendance, communication, and administrative workflows.",
+                    tags: ["SaaS Architecture", "EdTech", "Database Design"],
+                    githubUrl: "",
+                    liveUrl: ""
+                }
+            ],
+
+            // LEADERSHIP & ORGANIZATIONAL EXPERIENCE
+            leadership: [
+                {
+                    role: "Joint Secretary — Entrepreneurship & Innovation Council (EIC)",
+                    org: "Dr. Mahalingam College of Engineering & Technology",
+                    period: "August 2026 – Present",
+                    active: true,
+                    description: "Serving as Joint Secretary of the Entrepreneurship & Innovation Council (EIC), supporting entrepreneurship, innovation and startup development initiatives within the institution."
+                },
+                {
+                    role: "Class Representative — ECE-A",
+                    org: "Dr. Mahalingam College of Engineering & Technology",
+                    period: "October 2024 – Present",
+                    active: true,
+                    description: "Representing my class and contributing to student-faculty communication, coordination and academic responsibilities."
+                },
+                {
+                    role: "Branding Coordinator — Entrepreneurship & Innovation Council (EIC)",
+                    org: "Dr. Mahalingam College of Engineering & Technology",
+                    period: "July 2025 – August 2026",
+                    active: false,
+                    description: "Contributed to branding and organizational activities within the Entrepreneurship & Innovation Council."
+                },
+                {
+                    role: "Industrial Visit (IV) Coordinator — ECE-A",
+                    org: "Dr. Mahalingam College of Engineering & Technology",
+                    period: "May 2025 – July 2026",
+                    active: false,
+                    description: "Served as the class Industrial Visit Coordinator from the first year, coordinating industrial exposure activities throughout the academic period."
+                },
+                {
+                    role: "Executive Member — Ignite Club",
+                    org: "Dr. Mahalingam College of Engineering & Technology",
+                    period: "October 2024 – May 2025",
+                    active: false,
+                    description: "Participated as an executive member, gaining experience in cross-functional team collaboration and organizational activities."
+                }
+            ],
+
+            leadershipCapabilities: [
+                "Team Leadership",
+                "Project Management",
+                "Event Coordination",
+                "Logistics Management",
+                "Communication",
+                "Problem Solving",
+                "Branding & Management",
+                "Cross-functional Collaboration"
+            ]
+        };
+
+        // =========================================================
+        // CRISP CUSTOM INLINE SVG BRAND LOGOS
+        // =========================================================
+        const BRAND_SVGS = {
+            linkedin: `<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>`,
+            github: `<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12C2 16.42 4.87 20.17 8.84 21.5C9.34 21.58 9.5 21.27 9.5 21C9.5 20.77 9.5 20.14 9.5 19.31C6.73 19.91 6.14 17.97 6.14 17.97C5.68 16.81 5.03 16.5 5.03 16.5C4.12 15.88 5.1 15.9 5.1 15.9C6.1 15.97 6.63 16.93 6.63 16.93C7.5 18.45 8.97 18 9.54 17.76C9.63 17.11 9.89 16.67 10.17 16.42C7.95 16.17 5.62 15.31 5.62 11.5C5.62 10.39 6 9.5 6.65 8.79C6.55 8.54 6.2 7.5 6.75 6.15C6.75 6.15 7.59 5.88 9.5 7.17C10.29 6.95 11.15 6.84 12 6.84C12.85 6.84 13.71 6.95 14.5 7.17C16.41 5.88 17.25 6.15 17.25 6.15C17.8 7.5 17.45 8.54 17.35 8.79C18 9.5 18.38 10.39 18.38 11.5C18.38 15.32 16.04 16.16 13.81 16.41C14.17 16.72 14.5 17.33 14.5 18.26C14.5 19.6 14.5 20.68 14.5 21C14.5 21.27 14.66 21.59 15.17 21.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>`,
+            instagram: `<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2H16.2C19.4 2 22 4.6 22 7.8V16.2A5.8 5.8 0 0 1 16.2 22H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2M7.6 4A3.6 3.6 0 0 0 4 7.6V16.4C4 18.39 5.61 20 7.6 20H16.4A3.6 3.6 0 0 0 20 16.4V7.6C20 5.61 18.39 4 16.4 4H7.6M17.25 5.5A1.25 1.25 0 0 1 18.5 6.75A1.25 1.25 0 0 1 17.25 8A1.25 1.25 0 0 1 16 6.75A1.25 1.25 0 0 1 17.25 5.5M12 7A5 5 0 0 1 17 12A5 5 0 0 1 12 17A5 5 0 0 1 7 12A5 5 0 0 1 12 7M12 9A3 3 0 0 0 9 12A3 3 0 0 0 12 15A3 3 0 0 0 15 12A3 3 0 0 0 12 9Z"/></svg>`,
+            youtube: `<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 15L15.19 12L10 9V15M21.56 7.17C21.69 7.64 21.78 8.27 21.84 9.07C21.91 9.87 21.94 10.56 21.94 11.16L22 12C22 14.19 21.84 15.8 21.56 16.83C21.31 17.73 20.73 18.31 19.83 18.56C19.36 18.69 18.5 18.78 17.18 18.84C15.88 18.91 14.69 18.94 13.59 18.94L12 19C7.81 19 5.2 18.84 4.17 18.56C3.27 18.31 2.69 17.73 2.44 16.83C2.31 16.36 2.22 15.73 2.16 14.93C2.09 14.13 2.06 13.44 2.06 12.84L2 12C2 9.81 2.16 8.2 2.44 7.17C2.69 6.27 3.27 5.69 4.17 5.44C4.64 5.31 5.5 5.22 6.82 5.16C8.12 5.09 9.31 5.06 10.41 5.06L12 5C16.19 5 18.8 5.16 19.83 5.44C20.73 5.69 21.31 6.27 21.56 7.17Z"/></svg>`,
+            email: `<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4C2.9 4 2.01 4.9 2.01 6L2 18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4M20 8L12 13L4 8V6L12 11L20 6V8Z"/></svg>`
+        };
+
+        // =========================================================
+        // INITIALIZATION
+        // =========================================================
+        let activeCategory = "ALL";
+
+        document.addEventListener("DOMContentLoaded", () => {
+            initPortraitStage();
+            initResumeCard();
+            renderHeroSocials();
+            renderSkills();
+            renderCurrently();
+            updateProjectFilterCounts();
+            renderProjects("ALL");
+            renderLeadership();
+            renderFooterSocials();
+            initParallaxAndGlassSheen();
+            startLiveClock();
+            lucide.createIcons();
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                closeProjectModal();
+            }
+        });
+
+        function initPortraitStage() {
+            const navStatus = document.getElementById("nav-status-text");
+            if (navStatus) navStatus.textContent = SITE_CONFIG.profile.status;
+
+            const portraitPath = (SITE_CONFIG.heroPortrait || "").trim();
+            const mainImg = document.getElementById("main-portrait");
+            const backImg = document.getElementById("silhouette-img-back");
+            const accentImg = document.getElementById("silhouette-img-accent");
+            const placeholder = document.getElementById("portrait-placeholder");
+            const svgBack = document.getElementById("silhouette-svg-back");
+            const svgAccent = document.getElementById("silhouette-svg-accent");
+
+            if (portraitPath) {
+                mainImg.src = portraitPath;
+                backImg.src = portraitPath;
+                accentImg.src = portraitPath;
+
+                mainImg.classList.remove("hidden");
+                backImg.classList.remove("hidden");
+                accentImg.classList.remove("hidden");
+
+                placeholder.classList.add("hidden");
+                svgBack.classList.add("hidden");
+                svgAccent.classList.add("hidden");
+            }
+        }
+
+        function initResumeCard() {
+            const resumeSection = document.getElementById("resume");
+
+            if (!SITE_CONFIG.resume.enabled && resumeSection) {
+                resumeSection.classList.add("hidden");
+                return;
+            }
+
+            document.getElementById("resume-filename").textContent = SITE_CONFIG.resume.fileName;
+            document.getElementById("resume-updated-label").textContent = SITE_CONFIG.resume.updatedLabel;
+            document.getElementById("resume-status-badge").textContent = SITE_CONFIG.resume.fileUrl
+                ? "Verified Document · Ready"
+                : "Sample Placeholder";
+        }
+
+        // =========================================================
+        // RENDER FUNCTIONS
+        // =========================================================
+        function getSocialPlatformKeys() {
+            return Object.keys(SITE_CONFIG.socials).filter(key => key !== "email");
+        }
+
+        function renderHeroSocials() {
+            const container = document.getElementById("hero-socials");
+            if (!container) return;
+
+            const keys = getSocialPlatformKeys();
+
+            const pills = keys.map(key => {
+                const item = SITE_CONFIG.socials[key];
+                const isReady = item.active && item.url;
+                return `
+                    <a href="${isReady ? item.url : "#connect"}"
+                        ${isReady ? 'target="_blank" rel="noopener noreferrer"' : `onclick="handleSocialClick(event, '${key}')"`}
+                        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/80 hover:bg-obsidian hover:text-white backdrop-blur-md border border-white text-xs font-mono font-medium text-obsidian shadow-sm transition-all">
+                        ${BRAND_SVGS[key]}
+                        <span>${item.label}</span>
+                    </a>
+                `;
+            });
+
+            pills.push(`
+                <button onclick="copyEmail()"
+                    class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/80 hover:bg-iris hover:text-white backdrop-blur-md border border-white text-xs font-mono font-medium text-obsidian shadow-sm transition-all">
+                    ${BRAND_SVGS.email}
+                    <span>Email</span>
+                </button>
+            `);
+
+            container.innerHTML = pills.join("");
+        }
+
+        function renderSkills() {
+            const grid = document.getElementById("skills-grid");
+
+            grid.innerHTML = SITE_CONFIG.skills.map(group => `
+                <div class="glass-card rounded-[2rem] p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-11 h-11 rounded-2xl ${group.accent} flex items-center justify-center">
+                                <i data-lucide="${group.icon}" class="w-5 h-5"></i>
+                            </div>
+                            <span class="font-mono text-[11px] text-slateMuted">${group.items.length} ITEMS</span>
+                        </div>
+                        <h3 class="font-display font-extrabold text-xl text-obsidian mb-4">${group.domain}</h3>
+                        <div class="flex flex-wrap gap-2">
+                            ${group.items.map(skill => `
+                                <span class="px-3 py-1.5 rounded-xl bg-white/85 border border-slate-200/70 text-xs font-medium text-obsidian">
+                                    ${skill}
+                                </span>
+                            `).join("")}
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function renderCurrently() {
+            const grid = document.getElementById("currently-grid");
+
+            grid.innerHTML = SITE_CONFIG.currently.map(item => `
+                <div class="glass-card rounded-[2rem] p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3.5">
+                                ${item.icon
+                                    ? `<div class="w-11 h-11 rounded-2xl ${item.accent || "bg-iris/10 text-iris"} flex items-center justify-center shrink-0"><i data-lucide="${item.icon}" class="w-5 h-5"></i></div>`
+                                    : (item.emoji ? `<span class="text-2xl">${item.emoji}</span>` : "")}
+                                <h3 class="font-display font-extrabold text-xl sm:text-2xl text-obsidian">${item.title}</h3>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-iris/10 text-iris font-mono text-[11px] font-bold">
+                                ${item.badge}
+                            </span>
+                        </div>
+                        <p class="text-slateMuted text-sm sm:text-base leading-relaxed">
+                            ${item.description}
+                        </p>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function getStageBadgeStyle(stage) {
+            switch (stage) {
+                case "Completed":
+                    return "bg-emerald-500/15 text-emerald-700 border border-emerald-500/25";
+                case "Active Prototype":
+                    return "bg-iris/15 text-iris border border-iris/25";
+                default:
+                    return "bg-slate-200/80 text-slate-700 border border-slate-300/60";
+            }
+        }
+
+        function updateProjectFilterCounts() {
+            const allBtn = document.querySelector('.proj-filter-btn[data-cat="ALL"]');
+            const completedBtn = document.querySelector('.proj-filter-btn[data-cat="COMPLETED"]');
+            if (allBtn) allBtn.textContent = `All (${SITE_CONFIG.projects.length})`;
+            if (completedBtn) {
+                const completedCount = SITE_CONFIG.projects.filter(p => p.stage === "Completed").length;
+                completedBtn.textContent = `Completed (${completedCount})`;
+            }
+        }
+
+        function renderProjects(category) {
+            activeCategory = category;
+            const grid = document.getElementById("projects-grid");
+            const filtered = category === "ALL"
+                ? SITE_CONFIG.projects
+                : category === "COMPLETED"
+                    ? SITE_CONFIG.projects.filter(p => p.stage === "Completed")
+                    : SITE_CONFIG.projects.filter(p => p.category === category);
+
+            grid.innerHTML = filtered.map((proj) => {
+                const originalIndex = SITE_CONFIG.projects.indexOf(proj);
+                const badgeClass = getStageBadgeStyle(proj.stage);
+                return `
+                    <article onclick="openProjectModal(${originalIndex})"
+                        class="glass-card cursor-pointer rounded-[2rem] p-7 flex flex-col justify-between group">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-5">
+                                <div class="w-11 h-11 rounded-2xl bg-obsidian text-acidLime flex items-center justify-center group-hover:bg-iris group-hover:text-white transition-colors">
+                                    <i data-lucide="${proj.icon}" class="w-5 h-5"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full font-mono text-[11px] font-bold ${badgeClass}">
+                                    ${proj.stage}
+                                </span>
+                            </div>
+                            <span class="block font-mono text-[11px] uppercase tracking-wider text-iris font-semibold mb-1">
+                                ${proj.category}
+                            </span>
+                            <h3 class="font-display font-extrabold text-xl text-obsidian group-hover:text-iris transition-colors mb-2.5">
+                                ${proj.title}
+                            </h3>
+                            <p class="text-slateMuted text-sm leading-relaxed mb-5">
+                                ${proj.summary}
+                            </p>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap gap-1.5 mb-5">
+                                ${proj.tags.map(t => `
+                                    <span class="px-2.5 py-1 rounded-lg bg-white/80 border border-slate-200/70 font-mono text-[11px] text-slateMuted">
+                                        ${t}
+                                    </span>
+                                `).join("")}
+                            </div>
+                            <div class="pt-4 border-t border-obsidian/10 flex items-center justify-between text-xs font-mono font-bold text-obsidian group-hover:text-iris transition-colors">
+                                <span>View Project Details</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+
+            lucide.createIcons();
+        }
+
+        function filterProjects(category) {
+            document.querySelectorAll(".proj-filter-btn").forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = "proj-filter-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold bg-obsidian text-white transition";
+                } else {
+                    btn.className = "proj-filter-btn px-3.5 py-2 rounded-xl font-mono text-xs text-slateMuted hover:text-obsidian transition";
+                }
+            });
+            renderProjects(category);
+        }
+
+        function renderLeadership() {
+            const timeline = document.getElementById("leadership-timeline");
+
+            timeline.innerHTML = SITE_CONFIG.leadership.map(item => `
+                <div class="relative glass-card rounded-3xl p-6 sm:p-7 ${item.active ? "ring-2 ring-iris/40" : ""}">
+                    <span class="absolute -left-[25px] sm:-left-[29px] top-7 w-4 h-4 rounded-full border-4 border-alabaster ${item.active ? "bg-iris shadow-[0_0_0_4px_rgba(99,102,241,0.25)]" : "bg-slate-400"}"></span>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="font-mono text-xs font-semibold text-slateMuted">${item.period}</span>
+                        ${item.active
+                    ? `<span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-acidLime text-[#1A2E05] font-mono text-[11px] font-bold"><span class="w-1.5 h-1.5 rounded-full bg-emerald-700 animate-ping"></span> Present Role</span>`
+                    : `<span class="px-2.5 py-0.5 rounded-full bg-slate-200/75 font-mono text-[11px] text-slateMuted">Completed</span>`
+                }
+                    </div>
+                    <h3 class="font-display font-extrabold text-lg sm:text-xl text-obsidian">${item.role}</h3>
+                    <p class="font-mono text-xs text-iris font-semibold mt-0.5 mb-3">${item.org}</p>
+                    <p class="text-sm text-slateMuted leading-relaxed">${item.description}</p>
+                </div>
+            `).join("");
+
+            const caps = document.getElementById("leadership-capabilities");
+
+            caps.innerHTML = SITE_CONFIG.leadershipCapabilities.map(cap => `
+                <span class="px-3 py-1.5 rounded-xl bg-white/85 border border-slate-200/70 font-mono text-xs font-medium text-obsidian">
+                    ${cap}
+                </span>
+            `).join("");
+        }
+
+        function renderFooterSocials() {
+            document.getElementById("contact-mail-icon").innerHTML = BRAND_SVGS.email;
+            document.getElementById("contact-email-display").textContent = SITE_CONFIG.socials.email.address;
+
+            const container = document.getElementById("footer-socials");
+            const keys = getSocialPlatformKeys();
+
+            container.innerHTML = keys.map(key => {
+                const s = SITE_CONFIG.socials[key];
+                const isReady = s.active && s.url;
+                return `
+                    <a href="${isReady ? s.url : "#connect"}"
+                        ${isReady ? 'target="_blank" rel="noopener noreferrer"' : `onclick="handleSocialClick(event, '${key}')"`}
+                        class="p-5 rounded-3xl bg-white/80 hover:bg-obsidian hover:text-white border border-white transition-all group flex flex-col justify-between shadow-sm">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-10 h-10 rounded-2xl bg-iris/10 text-iris group-hover:bg-acidLime group-hover:text-obsidian flex items-center justify-center transition-colors">
+                                ${BRAND_SVGS[key]}
+                            </div>
+                            <span class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-md ${isReady ? "bg-emerald-500/15 text-emerald-700 group-hover:bg-white/15 group-hover:text-acidLime" : "bg-slate-200/70 text-slateMuted group-hover:bg-white/15 group-hover:text-slate-300"}">
+                                ${isReady ? "Connect ↗" : "Coming Soon"}
+                            </span>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-extrabold text-lg">${s.label}</h3>
+                            <p class="text-xs text-slateMuted group-hover:text-slate-300 mt-1 leading-relaxed">${s.subtitle}</p>
+                        </div>
+                    </a>
+                `;
+            }).join("");
+        }
+
+        // =========================================================
+        // MODALS & INTERACTIVE CONTROLS
+        // =========================================================
+        function openProjectModal(index) {
+            const proj = SITE_CONFIG.projects[index];
+            if (!proj) return;
+
+            const badge = document.getElementById("modal-stage-badge");
+            badge.className = `px-3 py-1 rounded-full font-mono text-xs font-bold ${getStageBadgeStyle(proj.stage)}`;
+            badge.textContent = proj.stage;
+
+            document.getElementById("modal-category").textContent = proj.category;
+            document.getElementById("modal-title").textContent = proj.title;
+            document.getElementById("modal-desc").textContent = proj.summary;
+            document.getElementById("modal-notes").textContent = proj.architecture;
+
+            document.getElementById("modal-tags").innerHTML = proj.tags.map(t => `
+                <span class="px-3 py-1 rounded-xl bg-white border border-slate-200 font-mono text-xs text-obsidian">${t}</span>
+            `).join("");
+
+            let linksHtml = "";
+
+            if (proj.githubUrl) {
+                linksHtml += `
+                    <a href="${proj.githubUrl}" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-obsidian text-white hover:bg-iris font-mono text-xs font-semibold transition">
+                        ${BRAND_SVGS.github}
+                        <span>GitHub Repository</span>
+                    </a>`;
+            }
+
+            if (proj.liveUrl) {
+                linksHtml += `
+                    <a href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-acidLime text-[#1A2E05] hover:opacity-90 font-mono text-xs font-bold transition">
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                        <span>Live Overview</span>
+                    </a>`;
+            }
+
+            if (!proj.githubUrl && !proj.liveUrl) {
+                linksHtml = `
+                    <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 font-mono text-xs text-slateMuted">
+                        <span class="w-2 h-2 rounded-full bg-iris"></span>
+                        In Development — Repository & demo links will be published as builds progress.
+                    </span>`;
+            }
+
+            document.getElementById("modal-links").innerHTML = linksHtml;
+
+            const modal = document.getElementById("project-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            lucide.createIcons();
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById("project-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        // =========================================================
+        // PORTRAIT SILHOUETTE PARALLAX & AURA SWITCHER
+        // =========================================================
+        function setShadowAura(aura) {
+            const accentLayer = document.getElementById("shadow-accent");
+            const accentImg = document.getElementById("silhouette-img-accent");
+            const accentSvg = document.querySelector("#silhouette-svg-accent svg");
+
+            document.querySelectorAll(".aura-btn").forEach(btn => {
+                if (btn.dataset.aura === aura) {
+                    btn.className = "aura-btn px-3 py-1 rounded-full text-xs font-mono font-semibold bg-obsidian text-white transition";
+                } else {
+                    btn.className = "aura-btn px-3 py-1 rounded-full text-xs font-mono text-slateMuted hover:text-obsidian transition";
+                }
+            });
+
+            if (aura === "iris") {
+                accentLayer.className = "absolute inset-0 rounded-[2.25rem] overflow-hidden translate-x-4 -translate-y-3 bg-iris/25 border border-iris/40 pointer-events-none z-10";
+                accentImg.style.filter = "brightness(0) saturate(100%) invert(39%) sepia(85%) saturate(2256%) hue-rotate(225deg) brightness(96%) contrast(98%) blur(1px)";
+                if (accentSvg) accentSvg.setAttribute("class", "w-full h-full fill-iris");
+            } else if (aura === "lime") {
+                accentLayer.className = "absolute inset-0 rounded-[2.25rem] overflow-hidden translate-x-4 -translate-y-3 bg-acidLime/55 border border-acidLime pointer-events-none z-10";
+                accentImg.style.filter = "brightness(0) saturate(100%) invert(88%) sepia(36%) saturate(746%) hue-rotate(29deg) brightness(102%) contrast(92%) blur(1px)";
+                if (accentSvg) accentSvg.setAttribute("class", "w-full h-full fill-[#84CC16]");
+            } else {
+                accentLayer.className = "absolute inset-0 rounded-[2.25rem] overflow-hidden translate-x-4 -translate-y-3 bg-obsidian/20 border border-obsidian/30 pointer-events-none z-10";
+                accentImg.style.filter = "brightness(0) saturate(100%) opacity(0.45) blur(1px)";
+                if (accentSvg) accentSvg.setAttribute("class", "w-full h-full fill-obsidian/60");
+            }
+        }
+
+        function initParallaxAndGlassSheen() {
+            const stage = document.getElementById("hero-stage");
+            const backShadow = document.getElementById("shadow-back");
+            const accentShadow = document.getElementById("shadow-accent");
+            const card = document.getElementById("portrait-card");
+
+            if (stage && backShadow && accentShadow && card) {
+                stage.addEventListener("mousemove", (e) => {
+                    const rect = stage.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) / rect.width - 0.5;
+                    const y = (e.clientY - rect.top) / rect.height - 0.5;
+
+                    backShadow.style.transform = `translate(${-16 - x * 24}px, ${16 - y * 24}px)`;
+                    accentShadow.style.transform = `translate(${16 + x * 18}px, ${-12 + y * 18}px)`;
+                    card.style.transform = `translate(${x * 8}px, ${y * 8}px)`;
+                });
+
+                stage.addEventListener("mouseleave", () => {
+                    backShadow.style.transform = "";
+                    accentShadow.style.transform = "";
+                    card.style.transform = "";
+                });
+            }
+
+            // Specular cursor sheen on glass cards
+            document.addEventListener("mousemove", (e) => {
+                document.querySelectorAll(".glass-card").forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    el.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+                    el.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+                });
+            });
+        }
+
+        // =========================================================
+        // UTILITIES: EMAIL COPY, RESUME DOWNLOAD, CLOCK & TOAST
+        // =========================================================
+        function copyEmail() {
+            const email = SITE_CONFIG.socials.email.address;
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(email).then(() => {
+                    showToast(`Copied ${email} to clipboard!`);
+                }).catch(() => {
+                    fallbackCopyText(email);
+                });
+            } else {
+                fallbackCopyText(email);
+            }
+        }
+
+        function fallbackCopyText(text) {
+            const tempInput = document.createElement("textarea");
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+            showToast(`Copied ${text} to clipboard!`);
+        }
+
+        function handleResumeDownload() {
+            const url = (SITE_CONFIG.resume.fileUrl || "").trim();
+
+            if (url) {
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = SITE_CONFIG.resume.fileName || "MOHAMMED_YASEER_CV.pdf";
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+
+                showToast(`Downloading ${SITE_CONFIG.resume.fileName}...`);
+            } else {
+                showToast("Resume PDF will be linked shortly in SITE_CONFIG.");
+            }
+        }
+
+        function handleSocialClick(e, key) {
+            const item = SITE_CONFIG.socials[key];
+
+            if (!item || !item.active || !item.url) {
+                e.preventDefault();
+                showToast(`${item.label} profile link coming soon.`);
+            }
+        }
+
+        function startLiveClock() {
+            const clockEl = document.getElementById("nav-clock");
+            if (!clockEl) return;
+
+            const update = () => {
+                const now = new Date();
+                clockEl.textContent = now.toLocaleTimeString("en-IN", {
+                    timeZone: "Asia/Kolkata",
+                    hour: "2-digit",
+                    minute: "2-digit"
+                }) + " IST · TN";
+            };
+
+            update();
+            setInterval(update, 30000);
+        }
+
+        let toastTimeout;
+
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            const msgEl = document.getElementById("toast-message");
+            msgEl.textContent = msg;
+            toast.classList.remove("translate-y-24", "opacity-0");
+            clearTimeout(toastTimeout);
+
+            toastTimeout = setTimeout(() => {
+                toast.classList.add("translate-y-24", "opacity-0");
+            }, 3000);
+        }
+
+        // Register offline fallback Service Worker (serves slow-network.html when offline)
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("./sw.js").catch(() => { });
+            });
+        }
+
+        window.addEventListener("offline", () => {
+            showToast("Offline detected — offline runner cached for reloads.");
+        });
+    </script>
+</body>
+
+</html>

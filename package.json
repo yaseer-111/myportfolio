@@ -1,0 +1,10 @@
+{
+  "name": "mohammed-yaseer-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal portfolio and offline/404 anti-gravity pixel runner for Mohammed Yaseer.",
+  "scripts": {
+    "dev": "node dev-server.js",
+    "start": "node dev-server.js"
+  }
+}
