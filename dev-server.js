@@ -39,7 +39,7 @@ function sendFile(res, filePath, statusCode = 200) {
 function createAppServer() {
     return http.createServer((req, res) => {
         const reqPath = decodeURIComponent((req.url || "/").split("?")[0]);
-        const target = reqPath === "/" ? "/personal_portfolio.html" : reqPath;
+        const target = reqPath === "/" ? "/index.html" : reqPath;
         const safePath = path.normalize(target).replace(/^(\.\.[/\\])+/, "");
         const fullPath = path.join(ROOT, safePath);
 
@@ -77,7 +77,7 @@ function listenWithFallback(port) {
     });
     server.listen(port, HOST, () => {
         console.log(`Portfolio server running at http://${HOST}:${port}/`);
-        console.log(`  - Portfolio:    http://${HOST}:${port}/personal_portfolio.html`);
+        console.log(`  - Portfolio:    http://${HOST}:${port}/index.html`);
         console.log(`  - Slow Runner:  http://${HOST}:${port}/slow-network.html`);
     });
 }

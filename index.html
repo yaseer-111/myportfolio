@@ -305,7 +305,7 @@
                     <div id="shadow-back"
                         class="absolute inset-0 rounded-[2.25rem] overflow-hidden -translate-x-4 translate-y-4 bg-obsidian pointer-events-none z-0 shadow-xl">
                         <img id="silhouette-img-back" src="" alt=""
-                            class="hidden w-full h-full object-cover silhouette-obsidian scale-105">
+                            class="hidden w-full h-full object-cover object-top silhouette-obsidian scale-105">
                         <div id="silhouette-svg-back"
                             class="w-full h-full flex items-end justify-center pt-10 opacity-95">
                             <svg viewBox="0 0 320 400" class="w-full h-full fill-obsidian">
@@ -319,7 +319,7 @@
                     <div id="shadow-accent"
                         class="absolute inset-0 rounded-[2.25rem] overflow-hidden translate-x-4 -translate-y-3 bg-iris/25 border border-iris/40 pointer-events-none z-10">
                         <img id="silhouette-img-accent" src="" alt=""
-                            class="hidden w-full h-full object-cover silhouette-accent">
+                            class="hidden w-full h-full object-cover object-top silhouette-accent">
                         <div id="silhouette-svg-accent"
                             class="w-full h-full flex items-end justify-center pt-10 opacity-75">
                             <svg viewBox="0 0 320 400" class="w-full h-full fill-iris">
@@ -332,18 +332,18 @@
                     <!-- LAYER 3: Frosted Glass Framed Main Portrait -->
                     <div id="portrait-card"
                         class="relative z-20 w-full h-full rounded-[2.25rem] overflow-hidden border-2 border-white bg-gradient-to-b from-white/90 via-softPeriwinkle/45 to-white/80 backdrop-blur-xl shadow-[0_25px_50px_-12px_rgba(15,17,23,0.18)] group transition-transform duration-200 ease-out">
+                        <span
+                            class="absolute top-5 left-5 z-10 px-2.5 py-1 rounded-full bg-white/75 backdrop-blur-md border border-white/80 font-mono text-[10px] uppercase tracking-[0.22em] text-obsidian/70 font-semibold shadow-sm">VISUAL
+                            SIGNATURE // 01</span>
                         <!-- Real Photo Image (Shown automatically when SITE_CONFIG.heroPortrait is set) -->
-                        <img id="main-portrait" src="" alt="Mohammed Yaseer Portrait"
-                            class="hidden w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                        <img id="main-portrait" src="./assets/yaseer.png" alt="Mohammed Yaseer Portrait"
+                            class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
                         <!-- Editorial Silhouette Placeholder (Shown when SITE_CONFIG.heroPortrait is empty) -->
                         <div id="portrait-placeholder"
-                            class="w-full h-full relative flex flex-col items-center justify-end overflow-hidden">
+                            class="hidden w-full h-full relative flex flex-col items-center justify-end overflow-hidden">
                             <div
                                 class="absolute inset-0 bg-[radial-gradient(circle_at_50%_28%,rgba(99,102,241,0.22),transparent_65%)]">
                             </div>
-                            <span
-                                class="absolute top-6 left-6 font-mono text-[10px] uppercase tracking-[0.22em] text-obsidian/50 font-semibold">VISUAL
-                                SIGNATURE </span>
                             <svg viewBox="0 0 320 400"
                                 class="w-[88%] h-[88%] drop-shadow-[0_18px_28px_rgba(15,17,23,0.25)] transition-transform duration-500 group-hover:scale-105">
                                 <defs>
@@ -361,7 +361,7 @@
 
                         <!-- Light Glass Gradient Footer Inside Portrait -->
                         <div
-                            class="absolute inset-x-3 bottom-3 p-4 rounded-2xl bg-white/85 backdrop-blur-xl border border-white flex items-center justify-between shadow-sm">
+                            class="absolute inset-x-3 bottom-3 z-10 p-4 rounded-2xl bg-white/85 backdrop-blur-xl border border-white flex items-center justify-between shadow-sm">
                             <div>
                                 <span
                                     class="block font-mono text-[10px] uppercase tracking-widest text-iris font-bold">Independent
@@ -1167,6 +1167,14 @@
                 placeholder.classList.add("hidden");
                 svgBack.classList.add("hidden");
                 svgAccent.classList.add("hidden");
+            } else {
+                mainImg.classList.add("hidden");
+                backImg.classList.add("hidden");
+                accentImg.classList.add("hidden");
+
+                placeholder.classList.remove("hidden");
+                svgBack.classList.remove("hidden");
+                svgAccent.classList.remove("hidden");
             }
         }
 
